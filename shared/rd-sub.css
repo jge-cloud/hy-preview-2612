@@ -287,3 +287,53 @@
 .site-footer .f-info .nw{display:block}
 .site-footer .f-info .nw::before{content:none!important}
 }
+/* 66차 영중 재구성 방침·연구 */
+.c1.is-sub:is(.lang-en,.lang-cn) .i18n .cards.cards-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:721px){.c1.is-sub:is(.lang-en,.lang-cn) .i18n .cards.cards-2>.card:last-child:nth-child(odd){grid-column:1 / -1}}
+@media (max-width:720px){.c1.is-sub:is(.lang-en,.lang-cn) .i18n .cards.cards-2{grid-template-columns:1fr}}
+.c1.is-sub .doc .i18n .principles li>p{font-size:clamp(17px,1.5vw,20px);line-height:1.6;color:var(--ink)}
+.c1.is-sub .doc .i18n>.prose:has(>.link-row) p{font-size:18px}
+@media (max-width:720px){.c1.is-sub .doc .i18n>.prose:has(>.link-row) p{font-size:17px}}
+/* 66차 영중 재구성 회사 — 영/중 비전·경영방침·CEO 인사말·수출현황·성형부문을 국문과 같은 부품으로 바꾼 뒤,
+   .i18n 공통 규칙(grid 28 간격·p 16px·860 폭·글자색)이 덮어쓰는 것만 국문 값으로 되돌림 */
+.c1.is-sub .doc article.page-content.i18n:is(:has(>.vision-top),:has(>.letter),:has(>h2.statement+.cards),:has(>h2.statement+.regions),:has(>.steps-label)){display:block}
+.c1.is-sub .doc article.page-content.i18n:is(:has(>.vision-top),:has(>.letter),:has(>h2.statement+.cards),:has(>h2.statement+.regions),:has(>.steps-label)) :is(p,.goal-text){max-width:none}
+.c1.is-sub .doc article.page-content.i18n:is(:has(>.vision-top),:has(>.letter),:has(>h2.statement+.cards),:has(>h2.statement+.regions)) h2.statement{font-size:30px;font-weight:500;line-height:1.55}
+.c1.is-sub .doc article.page-content.i18n:has(>.vision-top) .vision-top>div:not(.goal)>p.kicker{color:var(--blue);line-height:1.6}
+.c1.is-sub .doc article.page-content.i18n:has(>.vision-top) .goal p.kicker{line-height:1.6}
+.c1.is-sub .doc article.page-content.i18n:has(>.vision-top) .goal p.goal-text{font-size:clamp(26px,2.9vw,40px);line-height:1.38;color:#fff}
+.c1.is-sub .doc article.page-content.i18n:has(>h2.statement+.cards) .card p{line-height:1.75}
+.c1.is-sub .doc article.page-content.i18n:has(>.letter) .letter-body p{font-size:18px;line-height:1.85}
+.c1.is-sub .doc article.page-content.i18n:has(>.steps-label) p.note{font-size:14px;color:var(--mute);line-height:1.7;max-width:900px!important}
+.c1.is-sub .doc article.page-content.i18n:has(>.steps-label) .steps-label+.steps3{margin-top:0!important}
+@media (max-width:720px){
+ .c1.is-sub .doc article.page-content.i18n:is(:has(>.vision-top),:has(>.letter),:has(>h2.statement+.cards),:has(>h2.statement+.regions)) h2.statement{font-size:21px}
+ .c1.is-sub .doc article.page-content.i18n:has(>.vision-top) .goal p.kicker{font-size:12px!important;line-height:1.6}
+ .c1.is-sub .doc article.page-content.i18n:has(>.vision-top) .goal p.goal-text{font-size:22px;line-height:1.45}
+ .c1.is-sub .doc article.page-content.i18n:has(>.letter) .letter-body p{font-size:17px}
+}
+.c1 .doc .i18n>.statement:has(+.principles){font-weight:500;line-height:1.55;letter-spacing:-.02em;max-width:880px}
+.c1 .doc .i18n>.statement:has(+.principles) em{background:none!important;color:var(--blue)!important;-webkit-text-fill-color:currentColor;padding:0;margin:0;font-weight:700}
+.c1.is-sub .doc article.page-content.i18n:has(>.steps-label) p.steps-label{color:var(--blue);line-height:1.6}
+
+/* 66차 영중 재구성 제품 — 영/중 제품특성·제품종류(WPS·TLS·WNS·BPS·전체)·표피재·성형설비·성형조건·후가공을
+   국문(sub02_1_2·1_3·1_3_x·2_1~2_4)과 같은 부품으로 바꿈. 범위는 해당 페이지의 현재 탭 링크로 한정 */
+.c1.is-sub:is(.lang-en,.lang-cn) .doc article.page-content.i18n:has(>nav.page-tabs a[aria-current="page"]:is([href="materia_nps_characteristics.html"],[href^="materia_nps_types"],[href="forming_suface_materials.html"],[href="forming_facility.html"],[href="forming_requirment.html"],[href="post_processing.html"])){display:block}
+.c1.is-sub:is(.lang-en,.lang-cn) .doc .i18n :is(.acc-full,.acc-legend){line-height:1.6;max-width:none}
+.c1.is-sub:is(.lang-en,.lang-cn) .doc .i18n .cmp p.note{font-size:14px;line-height:1.7;color:var(--mute)}
+.c1.is-sub:is(.lang-en,.lang-cn) .doc .i18n .data-table.spec-t :is(th,td){line-height:1.4}
+.c1.is-sub:is(.lang-en,.lang-cn) .doc .i18n:has(>nav.page-tabs a[aria-current="page"][href="materia_nps_characteristics.html"]) .cards-3 .card{border-top:0;border-radius:8px;background:var(--paper)}
+.c1.is-sub:is(.lang-en,.lang-cn) .doc .i18n:has(>nav.page-tabs a[aria-current="page"][href="materia_nps_characteristics.html"]) .cards-3 .card::after{display:none}
+.c1.is-sub:is(.lang-en,.lang-cn) .doc .i18n:has(>nav.page-tabs a[aria-current="page"][href="forming_suface_materials.html"]) .cmp{background:#F4F5F4;border-color:transparent}
+.c1.is-sub:is(.lang-en,.lang-cn) .doc .i18n:has(>nav.page-tabs a[aria-current="page"][href="forming_facility.html"]) .equip{align-items:stretch}
+.c1.is-sub:is(.lang-en,.lang-cn) .doc .i18n:has(>nav.page-tabs a[aria-current="page"][href="forming_facility.html"]) .equip-fig{display:flex;flex-direction:column;justify-content:center}
+.c1.is-sub:is(.lang-en,.lang-cn) .doc .i18n:has(>nav.page-tabs a[aria-current="page"][href="forming_facility.html"]) .equip-fig>figcaption{align-self:stretch}
+.c1.is-sub:is(.lang-en,.lang-cn) .doc .i18n:has(>nav.page-tabs a[aria-current="page"][href="forming_requirment.html"])>dl.facts>div{padding-top:20px!important}
+.c1.is-sub:is(.lang-en,.lang-cn) .doc .i18n:has(>nav.page-tabs a[aria-current="page"][href="forming_requirment.html"]) .data-table td:nth-last-child(2){white-space:nowrap}
+.c1.is-sub:is(.lang-en,.lang-cn) .doc .i18n .detail-top .struct-fig{width:fit-content;max-width:100%;margin:24px 0 0}
+.c1.is-sub:is(.lang-en,.lang-cn) .doc .i18n .detail-top .struct-fig img{max-width:100%;height:auto}
+@media (max-width:720px){
+ .c1.is-sub:is(.lang-en,.lang-cn) .doc .i18n:has(>nav.page-tabs a[aria-current="page"][href="materia_nps_types05.html"]) .acc-h{grid-template-columns:96px minmax(0,1fr) auto;gap:12px}
+ .c1.is-sub:is(.lang-en,.lang-cn) .doc .i18n:has(>nav.page-tabs a[aria-current="page"][href="materia_nps_types05.html"]) .acc-code{font-size:16px;white-space:nowrap}
+}
+.c1.is-sub.lang-cn .doc .i18n:has(>nav.page-tabs a[aria-current="page"][href="materia_nps_types05.html"]) .data-table td{word-break:keep-all}
