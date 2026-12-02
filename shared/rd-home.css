@@ -1,0 +1,145 @@
+/* 홈 리디자인 2차 (문유님 피드백 12/2) — 사본에서만. rd.css 다음에 읽힘 */
+.c1.h01{--rdh-hd:64px;--rdh-gap:64px}
+
+/* ── 1·2 장면 3개: 한 화면 + 같은 틀 ───────────────────────── */
+/* 그림 상자 크기: 세 장면 모두 같은 크기(부품 그림 비율 1677:938) */
+.c1.h01 .scenes{
+  --rdh-mw:calc((100vw - 2*var(--rd-gut) - var(--rdh-gap)) * .68);
+  --rdh-h:min(calc(var(--rdh-mw) / 1.7878), calc(100vh - 220px), 700px);
+}
+/* 3 소개 제목("소재를 만들고…")은 HTML에서 뺌 (12/2 가을님 결정).
+   장면 선택 버튼은 왼쪽 글 칸 맨 위 — 세 장면 모두 같은 자리 */
+.c1.h01 .sc-steps{margin:0 0 32px!important;width:max-content!important;justify-self:start!important}
+.c1.h01 .sc-steps button{padding:0 22px!important}
+
+@media (min-width:1100px) and (min-height:640px){
+ html.js:not(.reduced) .c1.h01 .sc[data-ready] .sc-stage{justify-content:center!important;padding:var(--rdh-hd) 0 0!important;box-sizing:border-box}
+ html.js:not(.reduced) .c1.h01 .sc[data-ready] .sc-stage>.wrap{position:relative}
+ html.js:not(.reduced) .c1.h01 .sc[data-ready] .sc-steps{position:absolute;left:0;top:0;z-index:2;margin:0!important}
+ html.js:not(.reduced) .c1.h01 .sc[data-ready] .sc-layers{height:var(--rdh-h)}
+ html.js:not(.reduced) .c1.h01 .sc[data-ready] .scene{grid-template-columns:minmax(0,1fr) auto;gap:var(--rdh-gap);align-items:stretch}
+ html.js:not(.reduced) .c1.h01 .sc[data-ready] .scene-media{height:var(--rdh-h);width:calc(var(--rdh-h) * 1.7878);aspect-ratio:auto}
+ html.js:not(.reduced) .c1.h01 .sc[data-ready] .scene-copy{display:flex;flex-direction:column;align-items:flex-start;min-height:0;padding-top:88px;box-sizing:border-box}
+ html.js:not(.reduced) .c1.h01 .sc[data-ready] .scene-copy .link{margin-top:auto}
+}
+
+/* 글 칸: 세 장면 같은 구성 — 위: 분류·제목·설명 / 아래: 링크 */
+.c1.h01 .scene-copy .sc-k{margin:0 0 14px!important}
+.c1.h01 .scene-copy h3{font-size:30px!important;line-height:1.3!important;margin:0}
+.c1.h01 .scene-copy p:not(.sc-k){margin:20px 0 0!important;font-size:18px!important;line-height:1.7;max-width:460px}
+.c1.h01 .scene-copy .sc-names{margin:24px 0 0!important;max-width:480px;gap:8px}
+.c1.h01 .scene-copy .link{margin-top:32px}
+
+/* 그림 칸: 같은 둥글기·같은 크기 */
+.c1.h01 .scene-media{border-radius:12px;overflow:hidden}
+.c1.h01 .sm-car,.c1.h01 .sm-parts,.c1.h01 .sm-collage{aspect-ratio:1677/938}
+.c1.h01 .sm-car>img{object-fit:cover}
+
+/* 4 초록 상자(성형 부품 3개): 가운데 + 안쪽 여백 사방 같게 */
+.c1.h01 .sm-parts{display:flex!important;align-items:stretch;justify-content:center;padding:40px!important;box-sizing:border-box}
+.c1.h01 .sm-parts ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:100%;max-width:none!important;height:100%;margin:0}
+.c1.h01 .sm-parts li{display:flex!important;flex-direction:column;gap:0;min-width:0;background:#fff;border-radius:8px;overflow:hidden}
+.c1.h01 .sm-parts span{position:relative;flex:1 1 auto;aspect-ratio:auto!important;background:#fff;border-radius:0!important;min-height:0}
+.c1.h01 .sm-parts span img{position:absolute;inset:4%;width:92%;height:92%;object-fit:contain}
+.c1.h01 .sm-parts b{display:block;padding:0 20px 18px;font-size:14px!important;letter-spacing:.02em;color:var(--ink)!important;text-transform:none}
+
+/* 시트 장면: 사진을 상자에 꽉 — 자동차 장면과 같은 모양 */
+.c1.h01 .sm-collage.sm-one{display:block!important;padding:0!important;background:#1d2420}
+.c1.h01 .sm-collage.sm-one ul,.c1.h01 .sm-collage.sm-one li{display:block!important;max-width:none!important;width:100%;height:100%;margin:0;padding:0}
+.c1.h01 .sm-collage.sm-one img{width:100%;height:100%;aspect-ratio:auto!important;object-fit:cover;border-radius:0}
+.c1.h01 .sm-collage.sm-one span,.c1.h01 .rdh-cap{position:absolute;left:16px;bottom:16px;font-size:13px!important;font-weight:600;line-height:1;color:#fff!important;background:rgba(10,16,13,.66);padding:8px 12px;border-radius:4px;white-space:nowrap}
+
+/* ── 5 부품 이름 → 그림 강조 ─────────────────────────────── */
+.c1.h01 .scene-copy .sc-names li{padding:0;border:0;background:none}
+.c1.h01 .rdh-part{appearance:none;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:#fff;font:inherit;font-family:var(--en);font-size:13px;font-weight:700;color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.c1.h01 .rdh-part:hover{border-color:#9AA39D}
+.c1.h01 .rdh-part[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.c1.h01 .rdh-part:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.c1.h01 .sm-car.rdh-on{position:relative}
+.c1.h01 .rdh-ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.c1.h01 .rdh-dim{fill:rgba(4,16,12,.55)}
+.c1.h01 .rdh-ring{fill:none;stroke:#fff;stroke-width:4}
+.c1.h01 .rdh-hole,.c1.h01 .rdh-ring{transition:x .35s ease,y .35s ease,width .35s ease,height .35s ease}
+.c1.h01 .rdh-dot{fill:#F2D231;stroke:#fff;stroke-width:4;opacity:0;transition:opacity .25s}
+.c1.h01 .rdh-dot.on{opacity:1}
+.c1.h01 .rdh-cap span{font-weight:500;opacity:.75;margin-right:8px}
+html.reduced .c1.h01 .rdh-hole,html.reduced .c1.h01 .rdh-ring{transition:none}
+@media (prefers-reduced-motion:reduce){.c1.h01 .rdh-hole,.c1.h01 .rdh-ring{transition:none}}
+
+/* ── 1 나머지 구역: 한 화면 ──────────────────────────────── */
+@media (min-width:1081px){
+ /* 숫자 띠 + 배합 = 한 화면 */
+ .c1.h01 .facts-strip{padding:calc(var(--rdh-hd) + 48px) 0 48px!important;border-top:0}
+ .c1.h01 section.types{min-height:calc(100vh - var(--rdh-facts,260px));box-sizing:border-box;display:flex;align-items:center;padding:56px 0 64px!important}
+ .c1.h01 section.types>.wrap{flex:1 1 auto}
+ .c1.h01 .ty-grid{align-items:center!important}
+ .c1.h01 .ty-head{position:static!important}
+ .c1.h01 section.types h2{font-size:34px!important;line-height:1.3}
+ .c1.h01 main .groups a{padding:14px 0!important}
+ .c1.h01 main .g-img{height:110px}
+ /* 기술 기반: 내용이 짧아 한 화면으로 늘리면 빈 화면이 됨 → 바닥글과 함께 마지막 띠로 (자연 높이) */
+ .c1.h01 section.base{padding:120px 0!important}
+ .c1.h01 .ba-grid{align-items:center!important}
+ .c1.h01 section.base h2{font-size:34px!important}
+ .c1.h01 section.base p:not(.eyebrow){font-size:19px;line-height:1.8}
+}
+
+/* 6 연두 배경 없음: 남아 있을 수 있는 밝은 초록 바탕을 회색으로 */
+.c1.h01 .scene-copy .sc-names a:hover{background:#F3F4F3!important;color:var(--ink)!important}
+
+/* ── 좁은 화면 ─────────────────────────────────────────── */
+@media (max-width:1099px),(max-height:639px){
+ .c1.h01 .scene-media{width:100%;height:auto}
+}
+@media (max-width:720px){
+  .c1.h01 .scene-copy h3{font-size:24px!important}
+ .c1.h01 .scene-copy p:not(.sc-k){font-size:16px!important}
+ .c1.h01 .sm-parts{aspect-ratio:auto!important;padding:16px!important}
+ .c1.h01 .sm-parts ul{gap:8px;height:auto}
+ .c1.h01 .sm-parts span{aspect-ratio:1/1!important}
+ .c1.h01 .sm-parts b{padding:0 10px 10px;font-size:11.5px!important}
+ .c1.h01 .rdh-cap,.c1.h01 .sm-collage.sm-one span{left:10px;bottom:10px;font-size:12px!important;padding:6px 9px}
+ .c1.h01 .rdh-part{min-height:36px;padding:0 12px}
+}
+/* 강조 틀이 그림과 어긋나지 않게: 자동차 그림은 확대 효과 없음 */
+html.js .c1.h01 .sc .sm-car>img{transform:none!important}
+/* 첫 화면: 100vh + 기존 비율(aspect-ratio)이 겹쳐 휴대폰에서 가로로 넘치던 문제 보정 */
+.c1.h01 .hero{aspect-ratio:auto!important;width:auto!important}
+/* 휴대폰 첫 화면: 글은 위, 차는 아래 (겹침 방지) */
+@media(max-width:720px){.c1.h01 .hero .hero-copy{top:calc(var(--header-h,64px) + 36px)!important;bottom:auto!important;padding-bottom:0!important}
+.c1.h01 .hero::after{background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.15) 45%,rgba(0,0,0,0) 60%)!important}}
+@media(max-width:720px){.c1.h01 .hero .tlink::before{display:none!important}}
+/* PC 첫 화면: 아래쪽 살짝 어둡게 → 왼쪽 제목·오른쪽 '제품 알아보기' 잘 보이게 */
+@media(min-width:721px){.c1.h01 .hero::after{background:linear-gradient(0deg,rgba(0,0,0,.5),rgba(0,0,0,.18) 32%,rgba(0,0,0,0) 55%)!important}
+.c1.h01 .hero .tlink{font-size:17px!important;font-weight:600}}
+/* 그림 속 부품 누르기 */
+.c1 .rdh-ov .rdh-hit rect{fill:transparent;pointer-events:all;cursor:pointer}
+.c1 .rdh-ov .rdh-hit rect:hover{fill:rgba(255,255,255,.08)}
+/* 61차: 첫 화면 위쪽(메뉴 자리)도 살짝 어둡게 — 밝은 파도 위 메뉴·언어 글자 잘 보이게 */
+@media(min-width:721px){.c1.h01 .hero::after{background:linear-gradient(180deg,rgba(0,0,0,.42),rgba(0,0,0,0) 160px),linear-gradient(0deg,rgba(0,0,0,.5),rgba(0,0,0,.18) 32%,rgba(0,0,0,0) 55%)!important}}
+/* 62차: 성형 부품 흰 칸 '나' — 사진 비율(4:3) 낮은 칸, 초록 상자 가운데 (PC만) */
+@media(min-width:721px){.c1.h01 .sm-parts{align-items:center!important}.c1.h01 .sm-parts ul{height:auto!important;align-self:center}.c1.h01 .sm-parts span{flex:none;aspect-ratio:4/3!important}}
+/* 63차-1: 첫 화면 SCROLL 표시 (아래 가운데) */
+.c1.h01 .rdh-scroll{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none;color:rgba(255,255,255,.85)}
+.c1.h01 .rdh-scroll span{font-size:11px;font-weight:600;letter-spacing:.22em;line-height:1}
+.c1.h01 .rdh-scroll i{display:block;width:1px;height:44px;background:rgba(255,255,255,.28);position:relative;overflow:hidden}
+.c1.h01 .rdh-scroll i::after{content:"";position:absolute;left:0;top:-44px;width:1px;height:44px;background:#fff;animation:rdhScroll 2s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes rdhScroll{0%{top:-44px}60%,100%{top:44px}}
+@media (prefers-reduced-motion:reduce){.c1.h01 .rdh-scroll i::after{animation:none;top:0;height:22px}}
+html.reduced .c1.h01 .rdh-scroll i::after{animation:none;top:0;height:22px}
+@media (max-width:720px){.c1.h01 .rdh-scroll{bottom:18px;gap:8px}.c1.h01 .rdh-scroll i{height:32px}}
+/* 63차-2: 배합 구역 — 가운데 정렬 대신 위쪽부터 (제목과 목록 첫 줄을 같은 높이에) */
+@media (min-width:1081px){
+ .c1.h01 section.types{align-items:flex-start!important;padding:96px 0 80px!important}
+ .c1.h01 .ty-grid{align-items:start!important}
+}
+
+/* 63차 검토 반영: 첫 화면 소개 글이 오른쪽 '제품 알아보기'와 겹치지 않게 */
+@media(min-width:721px){.c1.h01 .hero-copy .lead{max-width:calc(100vw - 2 * var(--rd-gut) - 300px)!important}}
+/* 장면이 세로로 쌓이는 화면(1080px 이하, 움직임 줄이기)에서는 장면 버튼 숨김 — 차례대로 보이므로 필요 없음 */
+@media(max-width:1080px){.c1.h01 .sc-steps{display:none!important}}
+html.reduced .c1.h01 .sc-steps{display:none!important}
+.c1.h01 .rdh-cards b,.c1.h01 .groups b{text-wrap:pretty}
+/* 63차 국문 검토 반영: 721~1599px 에서는 SCROLL 을 작게·더 아래로 (소개 글과 띄움), '콘셉트 사진' 오른쪽 여백 = 80px 규칙 */
+@media(min-width:721px) and (max-width:1599px){.c1.h01 .rdh-scroll{bottom:14px;gap:7px}.c1.h01 .rdh-scroll i{height:26px}.c1.h01 .rdh-scroll i::after{height:26px;top:-26px}}
+.c1.h01 .hero-note{right:var(--rd-gut)!important}

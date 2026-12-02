@@ -1,0 +1,101 @@
+/* 하위 페이지 통일 (문유님 피드백 12/2, 2차) — 사본에서만. 모든 규칙은 .is-sub 로 한정: 홈은 건드리지 않음 */
+
+/* 1 좌우 여백: 머리 사진 안 글 상자도 화면 폭 기준 같은 여백(--rd-gut)으로 */
+.c1.is-sub .page-hero>.wrap{flex:1 1 auto;min-width:0}
+
+/* 2·3 본문 시작 높이: 탭 아래 첫 내용(글·상자 윗선)이 모든 페이지에서 같은 자리 */
+/* 첫 블록이 위 줄(border-top)+안쪽 여백을 가진 .sec 이면 줄·여백을 빼서 64px 자리에서 바로 시작 */
+.c1.is-sub .doc article.page-content>.sec:first-child,
+.c1.is-sub .doc article.page-content>.page-tabs+.sec{border-top:0!important;padding-top:0!important}
+/* 영·중문 제품 페이지: 안쪽 보조 탭 다음 내용은 모두 48px 아래에서 시작 */
+.c1.is-sub .doc article.page-content>.page-tabs+*{margin-top:48px!important}
+.c1.is-sub .doc article.page-content>.page-tabs+h3.sub-point{padding-top:0}
+/* 성형조건: 첫 숫자 상자 위 여백 */
+.c1.is-sub .doc article.page-content>dl.facts:first-child{padding-top:0;margin-top:0}
+/* 제품특성 카드: 숨은 번호 자리 때문에 생긴 위 여백 제거 → 표피재 카드와 같은 안쪽 여백 */
+.c1.is-sub .cards .card>.card-en{margin-top:0!important}
+.c1.is-sub .cards .card{align-content:start}
+
+/* 4 연두 배경 → 밝은 회색 */
+.c1.is-sub .place-map,.c1.is-sub figure.fig,.c1.is-sub .eq-fig.eq-photo{background-color:#F4F5F4!important}
+.c1.is-sub .data-table.spec-t th:first-child,.c1.is-sub .data-table th.box01,.c1.is-sub .data-table th.box02{background-color:#F4F5F4!important}
+.c1.is-sub .ly.film{background:#F3F4F3!important;outline-color:#DCDEDC!important}
+.c1.is-sub .ly.paper{background:repeating-linear-gradient(90deg,#ECEDEC 0 6px,#E3E4E3 6px 12px)!important}
+.c1.is-sub .pflow-ol>li.pf-in{background:#F8F8F8!important}
+.c1.is-sub .mat-box,.c1.is-sub .ring-wrap,.c1.is-sub .ring-item,.c1.is-sub .cycle-wrap{background-color:#F4F5F4!important}
+.c1.is-sub .esg-panel{background:#F4F5F4!important}
+.c1.is-sub .cr-menu a:hover,.c1.is-sub .cr-menu a:focus-visible,.c1.is-sub .cr-menu a.is-cur{background:#F3F4F3!important}
+.c1.is-sub .site-header .gnb .sub a:hover,.c1.is-sub .site-header .gnb .sub a:focus-visible{background:#F3F4F3!important}
+/* 안쪽 보조 탭(영·중문 제품, 오시는 길 본사/서울): 선택 = 배경·그림자 없이 굵은 검정 */
+.c1.is-sub .page-tabs a[aria-current="page"]{background:transparent!important;box-shadow:none!important;color:var(--ink)!important;font-weight:800}
+.c1.is-sub .page-tabs a:not([aria-current]){font-weight:500}
+
+/* 8 꾸밈 제거: 머리 사진 아래 연두 띠, 떠 있는 카드 그림자 */
+.c1.is-sub .page-hero::before{display:none!important}
+.c1.is-sub .split-copy{box-shadow:none!important;border:1px solid var(--line)}
+
+/* 5 제목 크기 한 단계로: 쪽 제목(h1) 50 · 섹션 제목 28 · 카드 제목 22 (모바일 28/22/19) */
+.c1.is-sub .doc .sec-head h3,.c1.is-sub .doc .i18n .sub-point,.c1.is-sub .doc .cert h3,.c1.is-sub .certs26 .cert h3,
+.c1.is-sub .doc .era-head h3,.c1.is-sub .doc .layers-wrap h3,.c1.is-sub .doc .split-copy h3,.c1.is-sub .doc .cmp h3,
+.c1.is-sub .doc .ring-wrap h3,.c1.is-sub .doc .cycle-wrap h3,.c1.is-sub .doc .nt-box h2{font-size:28px!important;line-height:1.3}
+.c1.is-sub .doc .card h3,.c1.is-sub .doc .region h3,.c1.is-sub .doc .eq-body h3,.c1.is-sub .doc .esg2-hd h3,
+.c1.is-sub .doc .place-card h3,.c1.is-sub .doc li>h3,.c1.is-sub .page-content .pa-x .pa-meta h4{font-size:22px!important;line-height:1.35}
+.c1.is-sub .esg2-side h2{font-size:36px!important}
+@media (max-width:720px){
+ .c1.is-sub .doc .sec-head h3,.c1.is-sub .doc .i18n .sub-point,.c1.is-sub .doc .cert h3,.c1.is-sub .certs26 .cert h3,
+ .c1.is-sub .doc .era-head h3,.c1.is-sub .doc .layers-wrap h3,.c1.is-sub .doc .split-copy h3,.c1.is-sub .doc .cmp h3,
+ .c1.is-sub .doc .ring-wrap h3,.c1.is-sub .doc .cycle-wrap h3,.c1.is-sub .doc .nt-box h2{font-size:22px!important}
+ .c1.is-sub .doc .card h3,.c1.is-sub .doc .region h3,.c1.is-sub .doc .eq-body h3,.c1.is-sub .doc .esg2-hd h3,
+ .c1.is-sub .doc .place-card h3,.c1.is-sub .doc li>h3,.c1.is-sub .page-content .pa-x .pa-meta h4{font-size:19px!important}
+ .c1.is-sub .esg2-side h2{font-size:28px!important}
+}
+/* 첫 블록 안쪽 위 여백도 0 (조직도·성형조건 숫자·영문 소제목) */
+.c1.is-sub .doc article.page-content>dl.facts:first-child>div{padding-top:0!important}
+.c1.is-sub .doc article.page-content>section.org:first-child{padding-top:0!important}
+.c1.is-sub .doc article.page-content>h3.sub-point:first-child,.c1.is-sub .doc article.page-content>*:first-child>h3.sub-point:first-child{padding-top:0!important}
+/* 영·중문 본문: 소제목 바로 아래는 국문 .sec-head 와 같은 간격(24px) */
+.c1.is-sub .doc .i18n h3.sub-point+*{margin-top:24px!important}
+/* 61차: 탭 바로 아래 첫 구역의 회색 구분선 없앰 (제품 적용 등) */
+.c1.is-sub .doc article.page-content>section.sec:first-of-type::before{display:none!important}
+/* 61차: 회사소개 첫 줄(글+작은 사진) — 글을 위쪽에 맞춤, 가운데 정렬로 생기던 큰 흰 여백 없앰 */
+.c1.is-sub .doc .lead-row{align-items:start!important}
+/* 62차: 묶음 서브메뉴 '나' 두 줄 — 윗줄 묶음 이름(지금 묶음은 굵게+초록 밑줄), 아랫줄 연한 회색 띠에 지금 묶음 메뉴만, 선택 메뉴는 흰 칸+굵게 */
+.c1 .tabs .tabs-in.has-g{display:grid!important;grid-template-columns:repeat(8,max-content) 1fr;column-gap:36px;row-gap:0;align-items:end;padding:0!important;background:none!important;flex-wrap:nowrap}
+.c1 .tabs .tabs-in.has-g .tgrp{display:contents!important}
+.c1 .tabs .tabs-in.has-g .tab-g{grid-row:1;display:inline-flex;align-items:center;height:56px;margin:0!important;padding:0!important;font-size:16px!important;font-weight:600!important;letter-spacing:-.01em;color:#8A918C!important;text-decoration:none;border-bottom:2px solid transparent;background:none!important;text-transform:none}
+.c1 .tabs .tabs-in.has-g .tab-g:hover{color:var(--ink)!important}
+.c1 .tabs .tabs-in.has-g .tab-g.is-g{color:var(--ink)!important;font-weight:800!important;border-bottom-color:var(--blue,#0A7A3A)}
+.c1 .tabs .tabs-in.has-g .row{display:none!important}
+.c1 .tabs .tabs-in.has-g .tgrp:has(a[aria-current="page"]) .row{grid-row:2;grid-column:1/-1;display:flex!important;flex-wrap:wrap;align-items:center;gap:6px 6px;margin:0 calc(-1 * var(--rd-gut))!important;padding:10px var(--rd-gut)!important;background:#F4F5F4!important;border-top:1px solid var(--line,#E1E3E1);border-radius:0!important}
+.c1 .tabs .tabs-in.has-g .row a{min-height:36px!important;margin:0!important;padding:0 14px!important;display:inline-flex;align-items:center;font-size:14.5px!important;font-weight:500!important;color:#5A615D!important;border:1px solid transparent;border-radius:6px;text-decoration:none!important;background:none}
+.c1 .tabs .tabs-in.has-g .row a:hover{color:var(--ink)!important}
+.c1 .tabs .tabs-in.has-g .row a[aria-current="page"]{background:#fff!important;border-color:#D9DDDA;color:var(--ink)!important;font-weight:700!important;text-decoration:none!important}
+.c1 .tabs .tabs-in.has-g .row a::after{display:none!important}
+@media(max-width:720px){.c1 .tabs .tabs-in.has-g{column-gap:24px}.c1 .tabs .tabs-in.has-g .tab-g{height:48px;font-size:15px!important}.c1 .tabs .tabs-in.has-g .row a{padding:0 10px!important;font-size:13.5px!important;min-height:34px!important}}
+.c1 .tabs .tabs-in.has-g a.tab-g::after{content:"";display:block!important;position:absolute;left:0;right:0;bottom:-1px;height:2px;background:transparent;opacity:1;transform:none}
+.c1 .tabs .tabs-in.has-g a.tab-g.is-g::after{background:var(--blue,#0A7A3A)!important;z-index:1}
+
+/* 63차 검토 반영 */
+/* 사업현황 '부품' 결과 칸: 진한 초록 바탕 복구(흰 글씨가 안 보였음) */
+.c1.is-sub .pflow-ol>li.pf-out{background:var(--navy,#08301E)!important;border-color:var(--navy,#08301E)!important}
+/* 휴대폰 표: 2칸짜리 표는 화면 폭에 맞춤(3칸 이상만 옆으로 넘김) */
+@media(max-width:720px){.c1 .table-scroll[role=region] .data-table:not(:has(tr>:nth-child(3))){min-width:0!important}.c1 .table-scroll[role=region] .data-table:not(:has(tr>:nth-child(3))) :is(td,th){min-width:0!important}}
+/* 영·중문 안쪽 탭(page-tabs) 아래 간격 = 다른 페이지와 같게 */
+.c1.is-sub .doc article.page-content.i18n>nav.page-tabs+*{margin-top:36px!important}
+@media(max-width:720px){.c1.is-sub .doc article.page-content.i18n>nav.page-tabs+*{margin-top:12px!important}
+ .c1.is-sub nav.page-tabs{flex-wrap:wrap!important;overflow:visible!important;row-gap:4px}}
+/* 긴 영어 단어가 중간에서 끊기지 않게 (ESG 카드 제목 등) */
+.c1 .esg2-hd h3{word-break:keep-all!important;overflow-wrap:normal!important;hyphens:manual}
+/* 숫자 '11' 이 '1 1' 로 벌어지던 것 */
+.c1 h3 .num{letter-spacing:0!important}
+/* 글 끝 한 글자만 다음 줄로 넘어가는 것 줄이기 */
+.c1 :is(h2,h3,h4,b,.pf-help,p){text-wrap:pretty}
+/* 63차 국문 검토 반영 */
+/* 두 줄 탭: 윗줄 묶음 이름이 눌리게 (예전 규칙 pointer-events:none 해제) */
+.c1 .tabs .tabs-in.has-g a.tab-g{pointer-events:auto!important;cursor:pointer}
+.c1 .tabs .tabs-in.has-g a.tab-g:focus-visible{outline:2px solid var(--blue,#0A7A3A);outline-offset:4px}
+/* 721~900px 두 줄 탭 아랫줄 한 개만 넘어가는 것 줄이기 */
+@media(min-width:721px) and (max-width:900px){.c1 .tabs .tabs-in.has-g .row a{padding:0 9px!important}}
+/* 사업현황 결과 칸(진한 초록) 글씨는 흰색 */
+.c1.is-sub .pflow-ol>li.pf-out :is(b,strong,span,small,.pf-en,.pf-tag,.flow-no,.pf-help){color:#fff!important}
+.c1.is-sub .pflow-ol>li.pf-out :is(small,.pf-help,.pf-en){color:rgba(255,255,255,.78)!important}

@@ -1,0 +1,56 @@
+/* 리디자인 시안 (문유님 피드백 12/2) — 사본에서만 */
+:root{--rd-gut:80px}
+@media (max-width:1279px){:root{--rd-gut:40px}}
+@media (max-width:720px){:root{--rd-gut:20px}}
+.c1{--line:#E1E3E1;--paper:#F4F5F4;--tint:#F3F4F3;--tint2:#F8F8F8;--sky:#F3F4F3;--header-h:64px}
+/* 1 좌우 여백 통일 */
+.wrap,.c1 .wrap,.c1 .page-hero>.wrap{width:auto!important;max-width:none!important;margin-left:var(--rd-gut)!important;margin-right:var(--rd-gut)!important}
+/* 2 머리글·로고 */
+.c1 .site-header .bar{height:64px}
+.c1 .rd-brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.c1 .rd-mark{height:26px;width:auto;display:block}
+.c1 .rd-name{font-size:19px;line-height:1;font-weight:700;letter-spacing:-.03em;color:var(--header-ink,#0F1A14);white-space:nowrap}
+.c1 .util.lang3 a{font-size:13px;letter-spacing:.04em}
+/* 3 연두 → 밝은 회색, 선택은 굵게 */
+.c1 .tgrp{background:#F4F5F4!important}
+.c1 a.is-cur,.c1 .tgrp a.is-cur{background:transparent!important;font-weight:700!important;color:var(--ink)!important}
+.c1 section.types{background:#F4F5F4!important}
+.c1 .esg2-ic,.c1 .c-sub{background:#F1F2F1!important}
+.c1 .ph-sum{border-color:rgba(255,255,255,.25)!important}
+/* 4 첫 화면: 화면 꽉, 제목 작게 왼쪽 아래, 버튼 오른쪽 아래 */
+.c1.h01 .hero{height:100vh!important;min-height:620px!important;max-height:none!important;position:relative}
+.c1.h01 .hero-copy{position:absolute!important;left:0;right:0;bottom:0;top:auto;padding:0 var(--rd-gut) 96px!important;justify-content:flex-end!important;width:auto!important;margin:0!important}
+.c1.h01 .hero h1{font-size:60px!important;max-width:none!important;line-height:1.18}
+.c1.h01 .hero .lead{font-size:19px;margin-top:20px}
+.c1.h01 .hero-copy .tlink{position:absolute;right:var(--rd-gut);bottom:100px;margin:0!important}
+@media (max-width:720px){.c1.h01 .hero h1{font-size:34px!important}.c1.h01 .hero-copy{padding-bottom:72px!important}.c1.h01 .hero-copy .tlink{position:static;margin-top:24px!important}}
+/* 5 큰 제목 작게 */
+.c1 .sc-intro h2,.c1 section.types h2,.c1 section.base h2{font-size:36px!important}
+.c1 .scene-copy h3{font-size:28px!important}
+/* 6 소재를 만들고… 가운데 정렬 + 탭 가운데 */
+.c1 .sc-intro{text-align:center}
+.c1 .sc-steps{margin-left:auto!important;margin-right:auto!important;width:max-content}
+/* 7 본문 시작 높이 통일: 탭 아래 64px (품질방침 기준) */
+.c1 .doc article.page-content>:first-child{margin-top:0!important}
+/* 로고 크기 고정 */
+.c1 .site-header .rd-brand img.rd-mark{height:26px!important;width:auto!important;max-height:none}
+/* 가운데 정렬 보정 */
+.c1 .sc-intro{max-width:none!important;width:100%;margin-left:auto;margin-right:auto}
+.c1 .sc-intro h2,.c1 .sc-intro .eyebrow{margin-left:auto!important;margin-right:auto!important;max-width:none!important}
+.c1 .sc-steps{justify-self:center;align-self:center}
+.c1 .sc-steps{display:flex!important;width:max-content!important}
+.c1 .site-header .rd-brand img.rd-mark{height:28px!important}
+.c1 .rd-name{font-size:20px}
+.c1 .rd-fbrand .rd-mark{height:24px!important;width:auto!important}
+.c1 .rd-fbrand .rd-name{color:#fff;font-size:17px}
+/* 로고: 마크 높이 ≈ 회사명 글자 높이 (가을님 12/2) */
+.c1 .site-header .rd-brand img.rd-mark{height:24px!important}
+.c1 .site-header .rd-name{font-size:25px;letter-spacing:-.035em}
+.c1 .rd-brand{gap:9px}
+.c1 .rd-fbrand .rd-mark{height:21px!important}
+.c1 .rd-fbrand .rd-name{font-size:22px}
+@media(max-width:1279px){.c1 .site-header .rd-brand img.rd-mark{height:21px!important}.c1 .site-header .rd-name{font-size:22px}}
+@media(max-width:720px){.c1 .site-header .rd-brand img.rd-mark{height:19px!important}.c1 .site-header .rd-name{font-size:19px}.c1 .rd-fbrand .rd-mark{height:19px!important}.c1 .rd-fbrand .rd-name{font-size:19px}}
+.c1 .site-header nav a{white-space:nowrap}
+@media(min-width:1280px) and (max-width:1499px){html[lang=en] .c1 .site-header .rd-name{font-size:21px}html[lang=en] .c1 .site-header .rd-brand img.rd-mark{height:20px!important}}
+@media(max-width:480px){html[lang=en] .c1 .site-header .rd-name{font-size:13px;line-height:1.12;white-space:normal}html[lang=en] .c1 .site-header .rd-nl{display:block}html[lang=en] .c1 .site-header .rd-brand img.rd-mark{height:28px!important}}
