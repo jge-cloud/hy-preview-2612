@@ -99,3 +99,191 @@
 /* 사업현황 결과 칸(진한 초록) 글씨는 흰색 */
 .c1.is-sub .pflow-ol>li.pf-out :is(b,strong,span,small,.pf-en,.pf-tag,.flow-no,.pf-help){color:#fff!important}
 .c1.is-sub .pflow-ol>li.pf-out :is(small,.pf-help,.pf-en){color:rgba(255,255,255,.78)!important}
+/* 65차: 소재부문 INPUT → 핵심 → OUTPUT 화살표 양옆 여유 (양쪽 칸을 줄이고 화살표를 간격 가운데에) */
+@media(min-width:1081px){
+.c1.is-sub .mat{grid-template-columns:minmax(0,1fr) minmax(0,1.75fr) minmax(0,1fr);column-gap:64px}
+.c1.is-sub .mat-core::before{left:-42px}.c1.is-sub .mat-core::after{right:-42px}
+}
+/* 65차 연구설비·영중 소재부문 */
+/* 연구설비 카드: 의미 없는 순번(01, 02…) 숨김(화면·스크린리더 모두) */
+.c1.is-sub .eq .eq-body>.card-no{display:none!important}
+/* 연구설비 사진: 원본 크기(127×166)로, 확대 없이. 회색 칸 여백 16px 균일 */
+.c1.is-sub .eq{grid-template-columns:159px minmax(0,1fr)}
+.c1.is-sub .eq-fig.eq-photo{padding:16px;aspect-ratio:auto}
+.c1.is-sub .eq-fig.eq-photo img{width:127px;height:auto;max-width:100%;aspect-ratio:127/166;object-fit:contain;object-position:50% 50%}
+@media(max-width:720px){
+.c1.is-sub .eq{grid-template-columns:104px minmax(0,1fr);gap:16px}
+.c1.is-sub .eq-fig.eq-photo{padding:8px}
+}
+/* 영·중문 소재부문: html에 INPUT/OUTPUT 머리글이 없어 첫 상자가 auto 줄에 들어가 높이가 들쭉날쭉 → 국문과 같은 머리글을 CSS로 채움 */
+.c1.is-sub .mat-col:not(:has(>.kicker))::before{display:block;font-family:Manrope,Pretendard,sans-serif;font-size:15px;font-weight:700;letter-spacing:.16em;line-height:1.6;color:var(--blue,#0A7A3A);margin:0}
+.c1.is-sub .mat-col:not(:has(>.kicker)):first-child::before{content:"INPUT"}
+.c1.is-sub .mat-col:not(:has(>.kicker)):last-child::before{content:"OUTPUT"}
+@media(max-width:720px){.c1.is-sub .mat-col:not(:has(>.kicker))::before{font-size:14px}}
+/* 가운데 칸 순서도 국문과 같게: 제품명(친환경 압출소재) 위, 기술 3칸 아래 */
+.c1.is-sub .mat-core>.mat-nps{order:-1}
+/* 영문 제품명 한 줄에 들어가게 (넓은 화면) */
+@media(min-width:1440px){html:lang(en) .c1.is-sub .mat-nps b{font-size:34px}}
+@media(min-width:1081px) and (max-width:1439px){html:lang(en) .c1.is-sub .mat-nps b{font-size:28px}}
+@media(max-width:720px){html:lang(en) .c1.is-sub .mat-nps b{font-size:28px}}
+/* 65차 점검 영중 */
+/* 1. ESG: 초록 패널 'ESG' 글자 = 국문과 같은 연두색·크기, 하단 로고 원래 비율로, 제목칸 넓히고 간격 40px */
+.c1.is-sub:is(.lang-en,.lang-cn) .i18n .esg2-side .esg2-eyebrow{font-size:13px;line-height:1.6;letter-spacing:.3em;color:#9BC31F;max-width:none;margin:0}
+.c1.is-sub:is(.lang-en,.lang-cn) .esg2-side img{width:auto!important;height:28px!important;max-width:100%}
+@media (min-width:1081px){.c1.is-sub:is(.lang-en,.lang-cn) .esg2-row{grid-template-columns:52px minmax(200px,240px) 1fr;column-gap:40px}}
+/* 2. 안쪽 메뉴(page-tabs): 좁은 화면은 한 줄 가로 스크롤, 중간 폭은 줄바꿈 허용(잘림 없음) */
+.c1.is-sub:is(.lang-en,.lang-cn) nav.page-tabs{max-width:100%}
+@media (min-width:721px){.c1.is-sub:is(.lang-en,.lang-cn) nav.page-tabs{flex-wrap:wrap!important;overflow:visible!important;border-radius:26px;row-gap:2px}}
+@media (max-width:720px){.c1.is-sub:is(.lang-en,.lang-cn) nav.page-tabs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;border-radius:999px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+ .c1.is-sub:is(.lang-en,.lang-cn) nav.page-tabs::-webkit-scrollbar{display:none}
+ .c1.is-sub:is(.lang-en,.lang-cn) nav.page-tabs a{flex:none;white-space:nowrap;padding:0 16px}}
+/* 7. 영문 조직도: 부문 머리띠 높이 맞추기 (같은 줄 안에서 가장 높은 것 기준) */
+.c1.is-sub.lang-en .org-divs{row-gap:0}
+.c1.is-sub.lang-en .org-divs>li{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0;margin-bottom:16px;align-self:stretch}
+.c1.is-sub.lang-en .org-divs>li>h3{display:flex;align-items:center;justify-content:center}
+.c1.is-sub.lang-en .org-divs>li>ul{align-content:start}
+/* 8. 적용 부품 카드: 사진칸 비율 고정, 카드 높이·이름줄 맞춤, 원본보다 키우지 않기 */
+.c1.is-sub:is(.lang-en,.lang-cn) .i18n .pro_img_list li{grid-template-rows:auto 1fr;align-content:stretch}
+.c1.is-sub:is(.lang-en,.lang-cn) .i18n .pro_img_list .fig{aspect-ratio:4/3;width:100%;overflow:hidden}
+.c1.is-sub:is(.lang-en,.lang-cn) .i18n .pro_img_list .fig img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;min-height:0}
+/* 9. 작은 옛 이미지 회색 상자 = 이미지 크기에 맞춤 (확대 안 함) */
+.c1.is-sub:is(.lang-en,.lang-cn) .i18n>figure.fig,.c1.is-sub:is(.lang-en,.lang-cn) .i18n .pro_img>figure.fig{width:fit-content;max-width:100%;justify-self:start;margin-inline:0}
+.c1.is-sub:is(.lang-en,.lang-cn) .i18n>figure.fig img,.c1.is-sub:is(.lang-en,.lang-cn) .i18n .pro_img>figure.fig img{max-width:100%;height:auto}
+.c1.is-sub:is(.lang-en,.lang-cn) .i18n .certification .fig{padding:12px}
+/* 17. 표 칸 안 <p> 여백·줄간격 통일 */
+.c1.is-sub:is(.lang-en,.lang-cn) .doc .data-table td p,.c1.is-sub:is(.lang-en,.lang-cn) .doc .data-table th p{margin:0;font-size:inherit;line-height:inherit;color:inherit;max-width:none;letter-spacing:inherit}
+.c1.is-sub:is(.lang-en,.lang-cn) .doc .data-table td,.c1.is-sub:is(.lang-en,.lang-cn) .doc .data-table th{line-height:1.6;vertical-align:top}
+.c1.is-sub:is(.lang-en,.lang-cn) .esg2-side img{width:195px!important;justify-self:start;align-self:start}
+@media (max-width:720px){.c1.is-sub:is(.lang-en,.lang-cn) nav.page-tabs{scroll-snap-type:x proximity;scroll-padding-inline:24px}
+ .c1.is-sub:is(.lang-en,.lang-cn) nav.page-tabs a[aria-current="page"]{scroll-snap-align:center}}
+/* 65차 점검 제품 */
+/* 3. 제품 적용: 선택한 부품 상자를 내용 크기로, 사진 테두리 모서리 깨짐 막기 */
+.c1.is-sub .pa-x .pa-photos span{overflow:hidden}
+@media (min-width:721px){
+.c1.is-sub .pa-x .pa-detail .pa-panel{width:fit-content;max-width:100%}
+}
+@media (min-width:1081px){
+.c1.is-sub .pa-x .pa-detail .pa-panel{grid-template-columns:minmax(180px,auto) auto;column-gap:40px;padding:20px 24px 20px 28px}
+}
+/* 4. 제품 적용 모바일: 칸 높이 같게(선택은 색으로만, '선택됨'은 화면읽기용), 안쪽 여백 */
+@media (max-width:720px){
+.c1.is-sub .pa-x .pa-list button{position:relative;grid-template-columns:40px minmax(0,1fr);gap:10px;padding:8px 12px 8px 8px;min-height:60px;align-content:center}
+.c1.is-sub .pa-x .pa-list .pa-th{width:40px;height:34px}
+.c1.is-sub .pa-x .pa-list .pa-nm{font-size:13.5px;line-height:1.25}
+.c1.is-sub .pa-x .pa-list button .pa-st,.c1.is-sub .pa-x .pa-list button[aria-pressed="true"] .pa-st{display:block;position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+}
+/* 6. 제품 특성 Scrap 재활용: 검은 띠 + 1·2·3 단계를 한 묶음으로 세로 가운데 */
+.c1.is-sub .doc .cycle-wrap h3{margin-bottom:16px}
+.c1.is-sub .cycle-wrap .cycle-core{margin-top:auto;margin-bottom:24px}
+.c1.is-sub .cycle-wrap .cycle{margin-top:0;margin-bottom:auto;padding-top:0}
+.c1.is-sub .cycle-wrap .cycle::before{top:20px;bottom:20px}
+/* 11. 표피재: METHOD 01·02 카드 같은 모양(회색 칠) */
+.c1.is-sub [data-content-key="sub02_2_1"] .cmp,.c1.is-sub [data-content-key="sub02_2_1"] .cmp.is-main{background:#F4F5F4;border-color:transparent}
+/* 12. 성형설비: 왼쪽 그림 카드 아래끝을 오른쪽 카드 묶음과 맞춤(그림은 가운데, 확대 없음) */
+.c1.is-sub [data-content-key="sub02_2_2"] .equip{align-items:stretch}
+.c1.is-sub [data-content-key="sub02_2_2"] .equip-fig{display:flex;flex-direction:column;justify-content:center}
+/* 13. 사업현황: 큰 문장 한 단어 줄 막기, 화살표·부문 이름 정렬, 모바일 상자 위아래 여백 */
+.c1.is-sub .biz-map .biz-lead,.c1.is-sub .biz-map .ch-node small{word-break:keep-all;text-wrap:balance}
+@media (min-width:721px) and (max-width:1080px){
+.c1.is-sub .biz-map .ch-link a{flex-direction:column;justify-content:center;align-items:center;padding:0 6px;transform:translateY(-14px)}
+.c1.is-sub .biz-map .ch-link a::before{content:"→";position:static;order:2;display:block;width:auto;height:auto;margin-top:6px;background:none;font-size:28px;line-height:1;color:#7E8C83;opacity:1;text-align:center}
+.c1.is-sub .biz-map .ch-link a::after{display:none}
+.c1.is-sub .biz-map .ch-link .ch-nm{margin:0;width:auto}
+}
+@media (max-width:720px){
+.c1.is-sub .biz-map .ch-link{margin:14px 0}
+.c1.is-sub .biz-map .ch-node.ch-result{margin-top:0}
+}
+/* 16. 성형조건: 작은 제목 위 여백, 표의 단위 줄바꿈 막기 */
+.c1.is-sub .doc article.page-content[data-content-key="sub02_2_3"]>dl.facts:first-child>div{padding-top:20px!important}
+.c1.is-sub [data-content-key="sub02_2_3"] .data-table td:nth-last-child(2){white-space:nowrap}
+/* 18. 제품 종류 모바일: 제품명 한 줄, 설명과 간격 */
+@media (max-width:720px){
+.c1.is-sub [data-content-key="sub02_1_3"] .acc-h{grid-template-columns:96px minmax(0,1fr) auto;gap:12px}
+.c1.is-sub [data-content-key="sub02_1_3"] .acc-code{font-size:16px;white-space:nowrap}
+}
+@media (max-width:720px){.c1.is-sub:is(.lang-en,.lang-cn) nav.page-tabs{scroll-snap-type:none}}
+@media (min-width:1081px){
+.c1.is-sub .pa-x .pa-detail .pa-photos span{max-width:none}
+}
+/* 65차 점검 회사·공통 */
+/* 10 비전 추진방법: 두 칸이 같은 줄을 쓰게(구분선 높이 맞춤) + 가로 전체 사용 */
+@media (min-width:721px){
+ .c1.is-sub .doc .checklist{display:grid;columns:auto;max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,auto);grid-auto-flow:column;column-gap:40px;row-gap:0}
+}
+/* 14 소제목 옆 본문 블록(연구개발 등): 휴대폰에서 소제목-본문 사이 20px */
+@media (max-width:720px){
+ .c1.is-sub .doc .side-block{row-gap:20px}
+ .c1.is-sub .doc .side-block>.prose{margin-top:0!important}
+}
+/* 15 조직도: 인도법인 상자도 1px 테두리 자리(투명) → 상자·연결선 높이 같게 */
+.c1 .org-divs>li:not(:has(ul)){border:1px solid transparent}
+/* 15 조직도 1080 이하: 대표이사 세로선을 첫 상자 윗변까지 잇기 */
+@media (max-width:1080px){
+ .c1 .org-divs>li:nth-child(-n+2)::before{display:block;top:-25px;height:25px}
+}
+@media (min-width:721px) and (max-width:1080px){
+ .c1 .org-divs::before{display:block;top:0;left:calc((100% - 16px)/4);right:calc((100% - 16px)/4);height:2px;background:var(--line)}
+}
+@media (max-width:720px){
+ .c1 .org-divs>li:nth-child(2)::before{display:none}
+}
+/* 19 인재상 카드 안쪽 여백 = 복리후생 카드(32/28/36), 휴대폰 포함 */
+.c1.is-sub .talent .card{padding:32px 28px 36px}
+@media (max-width:720px){.c1.is-sub .talent .card{padding:32px 28px 36px}}
+/* 21 환경방침: 카드 5개 2칸 → 마지막 카드는 가로 전체 */
+@media (min-width:721px){.c1 [data-content-key="sub02_5"] .cards>.card:last-child:nth-child(odd){grid-column:1 / -1}}
+/* 20 바닥글(휴대폰): 구분선을 글 시작선(20px)에 맞춤 + 전화·팩스 앞에서 줄바꿈('·'가 줄 맨 앞에 오지 않게) */
+@media (max-width:720px){
+ .c1 .site-footer .f-links{border-top:0;background:linear-gradient(color-mix(in srgb,currentColor 18%,transparent),color-mix(in srgb,currentColor 18%,transparent)) 8px 0/calc(100% - 16px) 1px no-repeat}
+ :lang(ko) .site-footer .f-info .nw:first-of-type::before,
+ :lang(zh) .site-footer .f-info p:first-child .nw:first-of-type::before{content:"\A";white-space:pre}
+}
+@media (min-width:721px) and (max-width:1279px){.c1.is-sub:is(.lang-en,.lang-cn) nav.page-tabs a{padding:0 14px}}
+.c1.is-sub [data-content-key="sub02_2_2"] .equip-fig>figcaption{align-self:stretch}
+.c1.is-sub:is(.lang-en,.lang-cn) .esg2-side img{width:auto!important}
+/* 65차 글자 단계 — 하위 페이지만(.is-sub). 단계: 쪽 제목 44 · 섹션 제목 30 · 카드 제목 22 · 리드 18 · 본문 16 · 작은 글 14
+   규칙: 열린 화면의 구역 제목 = 30 / 상자(카드·패널·아코디언) 안 제목 = 22. 큰 숫자(목표 문장 40, 연도 숫자, 사업현황 숫자)·눈썹 글자(kicker 15)·표 16·도형 안 라벨은 그대로.
+   휴대폰(≤720px)은 줄이기만 함: 지금보다 커지는 값은 넣지 않음 */
+/* 영·중문 본문 16.5 → 16 (원래 규칙과 같은 무게로 덮어서, 따로 정한 크기를 가진 글은 그대로) */
+.c1:where(.is-sub) .i18n p,.c1:where(.is-sub) .i18n .facility_txt{font-size:16px}
+.c1.is-sub .doc .i18n p:is(.kicker,.esg2-eyebrow){font-size:15px}
+@media (min-width:721px){
+ /* 섹션 제목 30 */
+ .c1.is-sub .doc :is(.sec-head h3,.side-block h3,.pflow-head h3,.detail-top>div>h3,.layers-wrap h3,.era-head h3,.i18n h3.sub-point,.esg2-side h2){font-size:30px!important;line-height:1.3}
+ /* 영·중문 인사말·경영방침 첫 문장 = 국문 큰 문장(30)과 같게 */
+ .c1.is-sub .doc .i18n p:is(.ceo_title,.pol-lead){font-size:30px!important;line-height:1.45}
+ /* 카드 제목 22 (상자 안 제목) — 영문 설비 항목도 국문 설비 카드(22)와 같게 */
+ .c1.is-sub .doc :is(.acc-t,.split-copy h3,.cert h3,.cmp h3,.ring-wrap h3,.cycle-wrap h3,.nt-box h2,.facility_txt h3.sub-point,.forming_facility h3.sub-point){font-size:22px!important;line-height:1.35}
+ /* 카드 안 소제목 18 */
+ .c1.is-sub .doc .c-body h4{font-size:18px!important}
+ /* 리드 18 (오시는 길 환영 문장, 품질방침 세 문장) */
+ .c1.is-sub .doc :is(.statement-sub,.principles li>p){font-size:18px!important}
+ /* 본문 16 */
+ .c1.is-sub .doc :is(.milestone p,.esg2-tx p,.rnd-list,.dash li,.stages ul,.checklist,.card p:not(.kicker):not(.card-no),.pflow-sum,.eq .kv dd,.spec-group dt,.law_text){font-size:16px!important}
+ /* 작은 글 14 (하위 항목, 사진 설명, 안내·메타, 작은 라벨) */
+ .c1.is-sub .doc :is(.stages ul ul,.checklist ul,.acc-full,.acc-legend,figcaption,.pa-hint,.service-note,.goal .kicker,.pa-k,.facts dt,.cert dl:not(.kv) :is(dt,dd)){font-size:14px!important}
+ .c1.is-sub .doc .esg2-eyebrow{font-size:15px!important}
+}
+@media (max-width:720px){
+ /* 카드 제목 19 (지금 21~22 → 19, 다른 카드 제목과 같게) */
+ .c1.is-sub .doc :is(.acc-t,.split-copy h3,.cert h3,.cmp h3,.ring-wrap h3,.cycle-wrap h3,.nt-box h2,.facility_txt h3.sub-point,.forming_facility h3.sub-point){font-size:19px!important;line-height:1.35}
+ .c1.is-sub .doc .esg2-side h2{font-size:22px!important}
+ .c1.is-sub .doc .i18n p.ceo_title{font-size:21px!important}
+ /* 반 픽셀·17 본문 정리 (줄이기만) */
+ .c1.is-sub .doc :is(.milestone p,.esg2-tx p){font-size:16px!important}
+ .c1.is-sub .doc .dash li{font-size:15px!important}
+ .c1.is-sub .doc :is(.stages ul,.checklist){font-size:15px!important}
+ .c1.is-sub .doc :is(.stages ul ul,.checklist ul,.eq .kv dd){font-size:14px!important}
+ .c1.is-sub .doc :is(.acc-full,.acc-legend.num){font-size:13px!important}
+ .c1.is-sub .doc .i18n p.kicker{font-size:14px}
+ .c1.is-sub .doc .i18n p:is(.pa-k){font-size:12px}
+ .c1.is-sub .doc .i18n p:is(.pa-cap){font-size:13px}
+ .c1.is-sub .doc .i18n p:is(.pa-hint){font-size:15px}
+}
+/* 65차 바닥글: 휴대폰에서는 가운뎃점 대신 항목마다 줄바꿈 (줄 끝·줄 앞 점 없음) */
+@media(max-width:720px){
+.site-footer .f-info .fsep{display:none}
+.site-footer .f-info .nw{display:block}
+.site-footer .f-info .nw::before{content:none!important}
+}

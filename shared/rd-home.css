@@ -143,3 +143,7 @@ html.reduced .c1.h01 .sc-steps{display:none!important}
 /* 63차 국문 검토 반영: 721~1599px 에서는 SCROLL 을 작게·더 아래로 (소개 글과 띄움), '콘셉트 사진' 오른쪽 여백 = 80px 규칙 */
 @media(min-width:721px) and (max-width:1599px){.c1.h01 .rdh-scroll{bottom:14px;gap:7px}.c1.h01 .rdh-scroll i{height:26px}.c1.h01 .rdh-scroll i::after{height:26px;top:-26px}}
 .c1.h01 .hero-note{right:var(--rd-gut)!important}
+/* 65차-5: 성형 부품 초록 상자 — 카드에 맞춰 위아래 여백 40px (세로로 쌓이는 화면·움직임 줄이기). 장면 고정(PC 애니메이션) 화면은 높이를 따로 정하므로 영향 없음 */
+@media(min-width:721px){.c1.h01 .sm-parts{aspect-ratio:auto!important}}
+/* 65차-5: 1099px 이하(그림 아래 글)에서 그림과 '성형부문' 글 사이 띄우기 */
+@media(min-width:721px) and (max-width:1099px){.c1.h01 .scene{row-gap:40px}}
