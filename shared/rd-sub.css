@@ -484,3 +484,80 @@ html[data-sec-photo="esg"] .c1:is(.lang-en,.lang-cn) .ph-photo{--ph-img:url(../a
 .c1.is-sub:is(.lang-en,.lang-cn) .doc .sp69 #flow-mold{margin-top:48px;border-top:1px solid var(--line)}
 .c1.is-sub:is(.lang-en,.lang-cn) .doc .sp69 .era .history{max-width:none}
 .c1.is-sub:is(.lang-en,.lang-cn) .doc .i18n.sp69 p.kicker{color:var(--blue)}
+/* 70차 국문 */
+/* 1 인재상: 한 줄에 놓인 카드의 본문 시작선 맞춤(제목 칸 높이를 줄마다 같게, 제목은 아래 붙여 제목→본문 10px 유지) */
+@media (min-width:721px){
+ .c1.is-sub:not(.lang-en):not(.lang-cn) .talent .card{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;align-content:start}
+ .c1.is-sub:not(.lang-en):not(.lang-cn) .talent .card h3{align-self:end}
+}
+/* 2 오시는 길: 주소 카드는 내용 높이만큼(약도 높이로 늘어나 생기던 빈 칸 제거) */
+.c1.is-sub:not(.lang-en):not(.lang-cn) :is([data-content-key="sub01_1_6"],[data-content-key="sub01_1_6_1"]) .place{align-items:start}
+.c1.is-sub:not(.lang-en):not(.lang-cn) :is([data-content-key="sub01_1_6"],[data-content-key="sub01_1_6_1"]) .place-card{align-self:start;min-height:0;justify-content:flex-start}
+/* 9 약도: 누르면 원본 그림 새 창, 모바일에는 확대 표시 */
+.c1.is-sub:not(.lang-en):not(.lang-cn) .place-map .map-zoom{display:block;position:relative;cursor:zoom-in}
+.c1.is-sub:not(.lang-en):not(.lang-cn) .place-map .map-zoom img{display:block;width:100%;height:auto}
+@media (max-width:720px){
+ .c1.is-sub:not(.lang-en):not(.lang-cn) .place-map .map-zoom::after{content:"";position:absolute;right:8px;bottom:8px;width:32px;height:32px;border-radius:50%;background:var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6'/%3E%3Cpath d='M15 15l5 5M10.5 8v5M8 10.5h5'/%3E%3C/svg%3E") center/18px no-repeat}
+}
+/* 3 회사연혁: 기간 표시 한 번만(초록 머리말 숨기고 제목 옆 기간만) */
+.c1.is-sub:not(.lang-en):not(.lang-cn) [data-content-key="sub01_1_4"] .era-head>.kicker{display:none}
+.c1.is-sub:not(.lang-en):not(.lang-cn) [data-content-key="sub01_1_4"] .era-head h3 .num{font-size:var(--fs-lead)}
+@media (max-width:720px){.c1.is-sub:not(.lang-en):not(.lang-cn) [data-content-key="sub01_1_4"] .era-head h3 .num{font-size:var(--fs-small)}}
+/* 4 수출현황: 지역 카드 3개 같은 폭 */
+@media (min-width:1081px){.c1.is-sub:not(.lang-en):not(.lang-cn) [data-content-key="sub01_2_3"] .regions{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* 5 조직도: ORGANIZATION → 대표이사 40px */
+.c1.is-sub:not(.lang-en):not(.lang-cn) [data-content-key="sub01_1_5"] .org>.kicker{margin-bottom:40px}
+@media (max-width:720px){.c1.is-sub:not(.lang-en):not(.lang-cn) [data-content-key="sub01_1_5"] .org>.kicker{margin-bottom:28px}}
+/* 6 비전: '목표' 머리말 = VISION 머리말과 같은 크기·굵기·자간(어두운 바탕이라 색만 밝은 초록 유지) */
+.c1.is-sub:not(.lang-en):not(.lang-cn) .doc .goal .kicker{font-size:15px!important;font-weight:700;letter-spacing:.16em;line-height:normal}
+@media (max-width:720px){.c1.is-sub:not(.lang-en):not(.lang-cn) .doc .goal .kicker{font-size:var(--fs-small)!important}}
+/* 7 사업현황: 외톨이 낱말 줄바꿈 고르게, 영문 공정명 14px, 작은 글씨 14px */
+.c1.is-sub:not(.lang-en):not(.lang-cn) [data-content-key="sub01_2"] :is(.ch-node small,.pflow-ol .pf-in small,.pflow-ol .pf-out small,.pflow-ol .pf-help,.ch-steps){text-wrap:balance;font-size:var(--fs-small)}
+.c1.is-sub:not(.lang-en):not(.lang-cn) [data-content-key="sub01_2"] .pflow-ol .pf-en{font-size:var(--fs-small)!important}
+@media (min-width:721px){.c1.is-sub:not(.lang-en):not(.lang-cn) [data-content-key="sub01_2"] .ch-nm{font-size:var(--fs-small)}}
+/* 8 어긋난 글자 크기 → 단계값(14/16/18) */
+.c1.is-sub:not(.lang-en):not(.lang-cn) .facts dd>span{font-size:var(--fs-small)}
+.c1.is-sub:not(.lang-en):not(.lang-cn) .tabs .tabs-in.has-g .row a{font-size:var(--fs-small)!important}
+.c1.is-sub:not(.lang-en):not(.lang-cn) .ph-sum{font-size:var(--fs-body)}
+@media (min-width:721px){
+ .c1.is-sub:not(.lang-en):not(.lang-cn) [data-content-key="sub02_1_2"] .ring-item{font-size:var(--fs-small)}
+ .c1.is-sub:not(.lang-en):not(.lang-cn) :is([data-content-key="sub02_2_3"],[data-content-key="sub03_1"]) .facts small.num{font-size:var(--fs-body)}
+}
+@media (max-width:720px){
+ .c1.is-sub:not(.lang-en):not(.lang-cn) .ph-sum{font-size:var(--fs-small)}
+ .c1.is-sub:not(.lang-en):not(.lang-cn) .doc .muted-inline{font-size:var(--fs-small)}
+ .c1.is-sub:not(.lang-en):not(.lang-cn) .pa-x .pa-list .pa-nm{font-size:var(--fs-small)}
+}
+/* 9 CEO 인사말(모바일): 큰 문장 → 본문 70px → 40px */
+@media (max-width:720px){
+ .c1.is-sub:not(.lang-en):not(.lang-cn) [data-content-key="sub01_1_1"] .letter{row-gap:0}
+ .c1.is-sub:not(.lang-en):not(.lang-cn) [data-content-key="sub01_1_1"] .letter-body{margin-top:34px}
+}
+/* 12 게시판: 표 아래 안내 문장 숨김 */
+.c1.is-sub:not(.lang-en):not(.lang-cn) :is([data-content-key="notice"],[data-content-key="news"],[data-content-key="free"],[data-content-key="recruit"]) .service-note{display:none}
+@media (min-width:721px){.c1.is-sub:not(.lang-en):not(.lang-cn) :is([data-content-key="sub02_2_3"],[data-content-key="sub03_1"]) .facts b.num small{font-size:var(--fs-body)}}
+.c1.is-sub:not(.lang-en):not(.lang-cn) [data-content-key="sub02_1_2"] .cycle b{font-size:var(--fs-body)}
+/* 70차 영중 */
+/* 4 수출현황(영중): 지역 카드 3개 같은 너비(국문과 같게) */
+@media (min-width:1081px){.c1.is-sub:is(.lang-en,.lang-cn) .doc .i18n .regions{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* 9 휴대폰 영중 묶음 탭: 윗줄을 옆으로 밀지 않고 두 줄로 줄바꿈(글자 14px, 간격 20px) — 잘리는 글자·가로 밀림 없음 */
+@media (max-width:720px){
+ .c1:is(.lang-en,.lang-cn) .tabs .tabs-in.has-g{display:flex!important;flex-wrap:wrap!important;column-gap:20px!important;row-gap:0!important;align-items:flex-end;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important;scroll-snap-type:none!important}
+ .c1:is(.lang-en,.lang-cn) .tabs .tabs-in.has-g a.tab-g{flex:none;height:44px;font-size:14px!important;position:relative}
+ .c1:is(.lang-en,.lang-cn) .tabs .tabs-in.has-g .row{order:99;flex:0 0 calc(100% + 2 * var(--rd-gut));position:static!important;left:auto!important;width:auto!important}
+}
+/* 9b 휴대폰 영중 연구개발 탭(묶음 없는 탭): 화살표 옆에서 글자가 반쯤 잘리던 것 → 줄바꿈해서 다 보이게(넘침이 없어 화살표도 안 뜸) */
+@media (max-width:720px){
+ .c1.is-sub:is(.lang-en,.lang-cn) .tabs .tabs-in:not(.has-g){flex-wrap:wrap!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important;gap:0!important}
+ .c1.is-sub:is(.lang-en,.lang-cn) .tabs .tabs-in:not(.has-g)>a{flex:none;height:44px;padding:0 10px!important}
+ .c1.is-sub:is(.lang-en,.lang-cn) .tabs .tabs-in:not(.has-g)>a::after{left:10px!important;right:10px!important}
+}
+/* 10 영중 작은 영문 머리말: 회색으로 남아 있던 것(수출현황 지역, 표피재 01·02) → 국문처럼 초록. 어두운 주소 카드·목표 칸은 그대로 */
+.c1.is-sub:is(.lang-en,.lang-cn) .doc .i18n p.kicker:not(:is(.place-card,.goal) *){color:var(--blue)}
+/* 11 주요 고객사(영중): 옛 로고 묶음 그림을 가운데 연한 판 위에. 판 너비는 영문 그림(722px)+여백으로 영중 같게, 그림은 원래 크기 이상 키우지 않음 */
+.c1.is-sub:is(.lang-en,.lang-cn) .doc .i18n>figure.fig:has(img[src$="/major_customers.jpg"]){justify-self:center;margin-inline:auto;width:min(100%,818px);box-sizing:border-box;padding:48px;min-height:296px;place-items:center}
+.c1.is-sub:is(.lang-en,.lang-cn) .doc .i18n>figure.fig img[src$="/major_customers.jpg"]{width:auto;max-width:100%;height:auto}
+@media (max-width:720px){.c1.is-sub:is(.lang-en,.lang-cn) .doc .i18n>figure.fig:has(img[src$="/major_customers.jpg"]){padding:20px;min-height:0}}
+@media (min-width:1081px){.c1.is-sub:not(.lang-en):not(.lang-cn) [data-content-key="sub01_2"] .pflow-ol{--edge:224px}}
+/* 70차 영중 9b 보강: 줄 첫 탭 글자가 화면 여백(20px) 선에 맞도록 탭 칸 안쪽 여백만큼 바깥으로 */
+@media (max-width:720px){.c1.is-sub:is(.lang-en,.lang-cn) .tabs .tabs-in:not(.has-g){margin-left:calc(var(--rd-gut) - 10px)!important;margin-right:calc(var(--rd-gut) - 10px)!important}}

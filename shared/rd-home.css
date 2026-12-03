@@ -173,3 +173,6 @@ html.reduced .c1.h01 .sc-steps{display:none!important}
   --rdh-h:min(calc(var(--rdh-mw) / 1.7878), calc(100vh - 220px), 700px);
   margin-top:calc((var(--rdh-h) + var(--rdh-hd) - 100vh) / 2);position:relative;z-index:1}
 }
+/* 70차 국문 */
+/* 8 사실 숫자 아래 설명 14.5px → 14px(단계값) */
+html[lang="ko"] .c1.h01 .facts dd>span{font-size:var(--fs-small)}
