@@ -400,3 +400,5 @@ html[data-sec-photo="esg"] .c1:is(.lang-en,.lang-cn) .ph-photo{--ph-img:url(../a
  .c1.is-sub:not(.lang-en):not(.lang-cn) .tabs-in:has(>a[href="sub03_1.html"]) a:last-child{padding-right:0}
  .c1.is-sub:not(.lang-en):not(.lang-cn) .tabs-in:has(>a[href="sub03_1.html"]) a:last-child::after{right:0}
 }
+/* 68차: ESG 정책 목록 맨 위 선도 다른 줄처럼 연한 1px (가을님 12/3) */
+.c1 .esg2-row:first-child{border-top:1px solid var(--line)!important}
