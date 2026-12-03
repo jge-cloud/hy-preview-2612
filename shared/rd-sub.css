@@ -242,41 +242,43 @@
 @media (min-width:721px) and (max-width:1279px){.c1.is-sub:is(.lang-en,.lang-cn) nav.page-tabs a{padding:0 14px}}
 .c1.is-sub [data-content-key="sub02_2_2"] .equip-fig>figcaption{align-self:stretch}
 .c1.is-sub:is(.lang-en,.lang-cn) .esg2-side img{width:auto!important}
+/* 67차 글자 크기 토큰 — 여기 숫자만 바꾸면 하위 페이지 전체 글자 단계가 함께 바뀜 */
+:root{--fs-title:44px;--fs-section:30px;--fs-card:22px;--fs-lead:18px;--fs-body:16px;--fs-small:14px}
 /* 65차 글자 단계 — 하위 페이지만(.is-sub). 단계: 쪽 제목 44 · 섹션 제목 30 · 카드 제목 22 · 리드 18 · 본문 16 · 작은 글 14
    규칙: 열린 화면의 구역 제목 = 30 / 상자(카드·패널·아코디언) 안 제목 = 22. 큰 숫자(목표 문장 40, 연도 숫자, 사업현황 숫자)·눈썹 글자(kicker 15)·표 16·도형 안 라벨은 그대로.
    휴대폰(≤720px)은 줄이기만 함: 지금보다 커지는 값은 넣지 않음 */
 /* 영·중문 본문 16.5 → 16 (원래 규칙과 같은 무게로 덮어서, 따로 정한 크기를 가진 글은 그대로) */
-.c1:where(.is-sub) .i18n p,.c1:where(.is-sub) .i18n .facility_txt{font-size:16px}
+.c1:where(.is-sub) .i18n p,.c1:where(.is-sub) .i18n .facility_txt{font-size:var(--fs-body)}
 .c1.is-sub .doc .i18n p:is(.kicker,.esg2-eyebrow){font-size:15px}
 @media (min-width:721px){
  /* 섹션 제목 30 */
- .c1.is-sub .doc :is(.sec-head h3,.side-block h3,.pflow-head h3,.detail-top>div>h3,.layers-wrap h3,.era-head h3,.i18n h3.sub-point,.esg2-side h2){font-size:30px!important;line-height:1.3}
+ .c1.is-sub .doc :is(.sec-head h3,.side-block h3,.pflow-head h3,.detail-top>div>h3,.layers-wrap h3,.era-head h3,.i18n h3.sub-point,.esg2-side h2){font-size:var(--fs-section)!important;line-height:1.3}
  /* 영·중문 인사말·경영방침 첫 문장 = 국문 큰 문장(30)과 같게 */
- .c1.is-sub .doc .i18n p:is(.ceo_title,.pol-lead){font-size:30px!important;line-height:1.45}
+ .c1.is-sub .doc .i18n p:is(.ceo_title,.pol-lead){font-size:var(--fs-section)!important;line-height:1.45}
  /* 카드 제목 22 (상자 안 제목) — 영문 설비 항목도 국문 설비 카드(22)와 같게 */
- .c1.is-sub .doc :is(.acc-t,.split-copy h3,.cert h3,.cmp h3,.ring-wrap h3,.cycle-wrap h3,.nt-box h2,.facility_txt h3.sub-point,.forming_facility h3.sub-point){font-size:22px!important;line-height:1.35}
+ .c1.is-sub .doc :is(.acc-t,.split-copy h3,.cert h3,.cmp h3,.ring-wrap h3,.cycle-wrap h3,.nt-box h2,.facility_txt h3.sub-point,.forming_facility h3.sub-point){font-size:var(--fs-card)!important;line-height:1.35}
  /* 카드 안 소제목 18 */
- .c1.is-sub .doc .c-body h4{font-size:18px!important}
+ .c1.is-sub .doc .c-body h4{font-size:var(--fs-lead)!important}
  /* 리드 18 (오시는 길 환영 문장, 품질방침 세 문장) */
- .c1.is-sub .doc :is(.statement-sub,.principles li>p){font-size:18px!important}
+ .c1.is-sub .doc :is(.statement-sub,.principles li>p){font-size:var(--fs-lead)!important}
  /* 본문 16 */
- .c1.is-sub .doc :is(.milestone p,.esg2-tx p,.rnd-list,.dash li,.stages ul,.checklist,.card p:not(.kicker):not(.card-no),.pflow-sum,.eq .kv dd,.spec-group dt,.law_text){font-size:16px!important}
+ .c1.is-sub .doc :is(.milestone p,.esg2-tx p,.rnd-list,.dash li,.stages ul,.checklist,.card p:not(.kicker):not(.card-no),.pflow-sum,.eq .kv dd,.spec-group dt,.law_text){font-size:var(--fs-body)!important}
  /* 작은 글 14 (하위 항목, 사진 설명, 안내·메타, 작은 라벨) */
- .c1.is-sub .doc :is(.stages ul ul,.checklist ul,.acc-full,.acc-legend,figcaption,.pa-hint,.service-note,.goal .kicker,.pa-k,.facts dt,.cert dl:not(.kv) :is(dt,dd)){font-size:14px!important}
+ .c1.is-sub .doc :is(.stages ul ul,.checklist ul,.acc-full,.acc-legend,figcaption,.pa-hint,.service-note,.goal .kicker,.pa-k,.facts dt,.cert dl:not(.kv) :is(dt,dd)){font-size:var(--fs-small)!important}
  .c1.is-sub .doc .esg2-eyebrow{font-size:15px!important}
 }
 @media (max-width:720px){
  /* 카드 제목 19 (지금 21~22 → 19, 다른 카드 제목과 같게) */
  .c1.is-sub .doc :is(.acc-t,.split-copy h3,.cert h3,.cmp h3,.ring-wrap h3,.cycle-wrap h3,.nt-box h2,.facility_txt h3.sub-point,.forming_facility h3.sub-point){font-size:19px!important;line-height:1.35}
- .c1.is-sub .doc .esg2-side h2{font-size:22px!important}
+ .c1.is-sub .doc .esg2-side h2{font-size:var(--fs-card)!important}
  .c1.is-sub .doc .i18n p.ceo_title{font-size:21px!important}
  /* 반 픽셀·17 본문 정리 (줄이기만) */
- .c1.is-sub .doc :is(.milestone p,.esg2-tx p){font-size:16px!important}
+ .c1.is-sub .doc :is(.milestone p,.esg2-tx p){font-size:var(--fs-body)!important}
  .c1.is-sub .doc .dash li{font-size:15px!important}
  .c1.is-sub .doc :is(.stages ul,.checklist){font-size:15px!important}
- .c1.is-sub .doc :is(.stages ul ul,.checklist ul,.eq .kv dd){font-size:14px!important}
+ .c1.is-sub .doc :is(.stages ul ul,.checklist ul,.eq .kv dd){font-size:var(--fs-small)!important}
  .c1.is-sub .doc :is(.acc-full,.acc-legend.num){font-size:13px!important}
- .c1.is-sub .doc .i18n p.kicker{font-size:14px}
+ .c1.is-sub .doc .i18n p.kicker{font-size:var(--fs-small)}
  .c1.is-sub .doc .i18n p:is(.pa-k){font-size:12px}
  .c1.is-sub .doc .i18n p:is(.pa-cap){font-size:13px}
  .c1.is-sub .doc .i18n p:is(.pa-hint){font-size:15px}
@@ -337,3 +339,64 @@
  .c1.is-sub:is(.lang-en,.lang-cn) .doc .i18n:has(>nav.page-tabs a[aria-current="page"][href="materia_nps_types05.html"]) .acc-code{font-size:16px;white-space:nowrap}
 }
 .c1.is-sub.lang-cn .doc .i18n:has(>nav.page-tabs a[aria-current="page"][href="materia_nps_types05.html"]) .data-table td{word-break:keep-all}
+
+/* 67차 영중 두 줄 탭 */
+/* 윗줄 탭으로 옮긴 안쪽 알약 탭은 숨김(페이지별 꾸밈 규칙이 이 nav 를 참조하므로 지우지 않음) */
+.c1.is-sub nav.page-tabs[data-merged]{display:none!important}
+.c1.is-sub .doc article.page-content>nav.page-tabs[data-merged]+*{margin-top:0!important}
+/* 묶음 첫 화면(예: Company Information)일 때도 그 묶음 아랫줄을 보여 줌 */
+.c1:is(.lang-en,.lang-cn) .tabs .tabs-in.has-g .tgrp:has(>a.tab-g.is-g[aria-current="page"]) .row{grid-row:2;grid-column:1/-1;display:flex!important;flex-wrap:wrap;align-items:center;gap:6px 6px;margin:0 calc(-1 * var(--rd-gut))!important;padding:10px var(--rd-gut)!important;background:#F4F5F4!important;border-top:1px solid var(--line,#E1E3E1);border-radius:0!important}
+/* 휴대폰: 영·중문은 윗줄 묶음이 많아 한 줄에 다 안 들어감 → 윗줄만 옆으로 밀고, 회색 아랫줄은 화면 폭에 고정해 국문처럼 줄바꿈 */
+@media(max-width:720px){
+ .c1:is(.lang-en,.lang-cn) .tabs:has(.tabs-in.has-g){container-type:inline-size}
+ .c1:is(.lang-en,.lang-cn) .tabs .tabs-in.has-g{overflow-x:auto!important;overflow-y:hidden!important;margin-left:0!important;margin-right:0!important;max-width:none!important;padding:0 var(--rd-gut)!important;scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,calc(1 - var(--fl))) 0,#000 40px,#000 calc(100% - 40px),rgba(0,0,0,calc(1 - var(--fr))) 100%),linear-gradient(#000,#000);-webkit-mask-size:100% 48px,100% 100%;-webkit-mask-position:0 0,0 48px;-webkit-mask-repeat:no-repeat;
+  mask-image:linear-gradient(90deg,rgba(0,0,0,calc(1 - var(--fl))) 0,#000 40px,#000 calc(100% - 40px),rgba(0,0,0,calc(1 - var(--fr))) 100%),linear-gradient(#000,#000);mask-size:100% 48px,100% 100%;mask-position:0 0,0 48px;mask-repeat:no-repeat}
+ .c1:is(.lang-en,.lang-cn) .tabs .tabs-in.has-g::-webkit-scrollbar{display:none}
+ .c1:is(.lang-en,.lang-cn) .tabs .tabs-in.has-g .row{position:sticky;left:calc(-1 * var(--rd-gut));justify-self:start;width:100cqw;box-sizing:border-box}
+}
+
+/* 67차 남은 문제 */
+/* 5-1 영문·중문 ESG 머리 사진: 한글 현판 사진 대신 글자 없는 숲 사진 */
+html[data-sec-photo="esg"] .c1:is(.lang-en,.lang-cn) .ph-photo{--ph-img:url(../assets/r4/hero-alt-b.jpg);--ph-pos:50% 45%}
+/* 5-2 영문·중문 약도: 한글 약도라 크기를 줄여 보조로, 아래에 페이지의 영문/중문 주소를 캡션으로 */
+@media (min-width:901px){
+ .c1.is-sub:is(.lang-en,.lang-cn) .doc .place{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+.c1.is-sub:is(.lang-en,.lang-cn) .place-map{flex-direction:column;align-items:stretch;justify-content:center;gap:14px}
+.c1.is-sub:is(.lang-en,.lang-cn) .place-map figcaption.map-addr{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;margin:0;padding:0;font-size:14px;line-height:1.5;color:#5B6660;text-align:center}
+/* 6 오시는 길 주소 카드: 위쪽이 비던 것 → 내용은 위부터, 지도 버튼은 아래 끝 */
+.c1.is-sub .place-card{justify-content:flex-start}
+.c1.is-sub .place-card .kv{margin-bottom:28px}
+.c1.is-sub .place-card .map-open{margin-top:auto}
+/* 7 휴대폰 탭 넘김 화살표(‹ ›)가 글자 위에 겹치던 것 → 버튼 바탕을 흰색으로 채우고 바깥쪽에만 흐림 */
+@media (max-width:1080px){
+ .c1 .tabs-more.l,.c1 .tabs-more.r{background:#fff}
+ .c1 .tabs-more::before{content:"";position:absolute;top:0;bottom:0;width:18px;pointer-events:none}
+ .c1 .tabs-more.r::before{right:100%;background:linear-gradient(90deg,rgba(255,255,255,0),#fff)}
+ .c1 .tabs-more.l::before{left:100%;background:linear-gradient(270deg,rgba(255,255,255,0),#fff)}
+}
+/* 6 보강: 국문도 카드:약도 1:1 → 약도 높이가 줄어 카드와 높이가 맞음 */
+@media (min-width:901px){
+ .c1.is-sub .doc .place{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+/* 67차 영중 두 줄 탭: 휴대폰 윗줄이 첫 칸에서 12px 밀려 시작하던 것 → 묶음 이름 단위로 붙게 */
+@media(max-width:720px){
+ .c1:is(.lang-en,.lang-cn) .tabs .tabs-in.has-g{scroll-snap-type:x proximity;scroll-padding-inline:var(--rd-gut)}
+ .c1:is(.lang-en,.lang-cn) .tabs .tabs-in.has-g a.tab-g{scroll-snap-align:start}
+}
+/* 7 보강: 국문 연구개발 탭 4개는 390px 폭에서 42px만 넘쳐 화살표가 떴음 → 좌우 여백을 줄여 한 줄에 다 보이게(화살표 자체가 안 뜸) */
+@media (max-width:420px){
+ .c1.is-sub:not(.lang-en):not(.lang-cn) .tabs-in:has(>a[href="sub03_1.html"]) a{padding-left:10px;padding-right:10px}
+ .c1.is-sub:not(.lang-en):not(.lang-cn) .tabs-in:has(>a[href="sub03_1.html"]) a:first-child{padding-left:0}
+ .c1.is-sub:not(.lang-en):not(.lang-cn) .tabs-in:has(>a[href="sub03_1.html"]) a:last-child{padding-right:0}
+ .c1.is-sub:not(.lang-en):not(.lang-cn) .tabs-in:has(>a[href="sub03_1.html"]) a::after{left:0;right:0}
+}
+@media (max-width:420px){
+ .c1.is-sub:not(.lang-en):not(.lang-cn) .tabs-in:has(>a[href="sub03_1.html"]) a{padding-left:9px;padding-right:9px}
+ .c1.is-sub:not(.lang-en):not(.lang-cn) .tabs-in:has(>a[href="sub03_1.html"]) a::after{left:9px;right:9px}
+ .c1.is-sub:not(.lang-en):not(.lang-cn) .tabs-in:has(>a[href="sub03_1.html"]) a:first-child{padding-left:0}
+ .c1.is-sub:not(.lang-en):not(.lang-cn) .tabs-in:has(>a[href="sub03_1.html"]) a:first-child::after{left:0}
+ .c1.is-sub:not(.lang-en):not(.lang-cn) .tabs-in:has(>a[href="sub03_1.html"]) a:last-child{padding-right:0}
+ .c1.is-sub:not(.lang-en):not(.lang-cn) .tabs-in:has(>a[href="sub03_1.html"]) a:last-child::after{right:0}
+}
