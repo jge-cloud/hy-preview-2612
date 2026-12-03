@@ -561,3 +561,71 @@ html[data-sec-photo="esg"] .c1:is(.lang-en,.lang-cn) .ph-photo{--ph-img:url(../a
 @media (min-width:1081px){.c1.is-sub:not(.lang-en):not(.lang-cn) [data-content-key="sub01_2"] .pflow-ol{--edge:224px}}
 /* 70차 영중 9b 보강: 줄 첫 탭 글자가 화면 여백(20px) 선에 맞도록 탭 칸 안쪽 여백만큼 바깥으로 */
 @media (max-width:720px){.c1.is-sub:is(.lang-en,.lang-cn) .tabs .tabs-in:not(.has-g){margin-left:calc(var(--rd-gut) - 10px)!important;margin-right:calc(var(--rd-gut) - 10px)!important}}
+/* 71차 영중 */
+/* E2 ESG 왼쪽 판: 국문처럼 E·S·G 목록은 제목 아래, 로고만 바닥으로 */
+@media (min-width:1081px){
+ .c1.is-sub:is(.lang-en,.lang-cn) .esg2-side ul{margin-top:0;padding-top:48px}
+ .c1.is-sub:is(.lang-en,.lang-cn) .esg2-side img{margin-top:auto}
+}
+/* E3 사업현황 모바일: 부문 상자의 공정 줄을 한 줄 전체 폭으로 */
+@media (max-width:480px){
+ .c1.is-sub:is(.lang-en,.lang-cn) .biz-map .ch-link .ch-steps{grid-column:1/-1;grid-row:2}
+ .c1.is-sub:is(.lang-en,.lang-cn) .biz-map .ch-link .ch-go{grid-row:1}
+}
+/* E4 영문 성형조건 표 모바일: 표 폭·비고 칸 넓혀 줄 높이 줄이기 + 오른쪽 흐림으로 밀기 신호(글자 없음) */
+@media (max-width:720px){
+ .c1.is-sub.lang-en .i18n>dl.facts-4+section.sec .table-scroll .data-table{min-width:820px}
+ .c1.is-sub.lang-en .i18n>dl.facts-4+section.sec .table-scroll td.box04{min-width:300px}
+ .c1.is-sub.lang-en .i18n>dl.facts-4+section.sec{position:relative}
+ .c1.is-sub.lang-en .i18n>dl.facts-4+section.sec::after{content:"";position:absolute;top:0;right:0;bottom:0;width:36px;pointer-events:none;background:linear-gradient(to right,rgba(255,255,255,0),#fff 90%);z-index:2}
+ .c1.is-sub.lang-en .i18n>dl.facts-4+section.sec:has(.ts-wrap.at-end)::after{opacity:0}
+}
+/* E5 성형부문 설비 칩: 제목 칸이 없으니 한 칸을 전체 폭으로 */
+.c1.is-sub:is(.lang-en,.lang-cn) .side-block.side-chips>:only-child{grid-column:1/-1}
+/* E6 제목 없는 표 묶음: 위 여백 이중·삼중 겹침 정리 */
+.c1.is-sub:is(.lang-en,.lang-cn) .i18n>section.sec:has(>:is(.ts-wrap,.table-scroll):first-child){padding-top:0}
+.c1.is-sub:is(.lang-en,.lang-cn) .i18n>section.sec>.ts-wrap:first-child{margin-top:0}
+/* E7 후가공 단계 번호: 국문 sub02_2_4처럼 초록 13px 굵게 */
+.c1.is-sub:is(.lang-en,.lang-cn):has(.page-tabs a[href="post_processing.html"][aria-current="page"]) .steps3 .flow-no{font-size:13px;font-weight:700;color:var(--blue);letter-spacing:normal}
+/* E8 영문 작은 머리말 대문자 통일 */
+.c1.is-sub.lang-en .i18n .kicker{text-transform:uppercase}
+/* E9 오시는 길 입구 사진: 국문처럼 520px까지 */
+.c1.is-sub:is(.lang-en,.lang-cn) .pf-grid.pf-1:has(img[src$="/f-entrance-s.jpg"]){max-width:520px}
+/* 71차 영중 E3 보강: 이 상자는 grid가 아니라 가로 flex → 줄바꿈 허용, 공정 줄은 셋째 줄 전체 폭 */
+@media (max-width:480px){
+ .c1.is-sub:is(.lang-en,.lang-cn) .biz-map .ch-link a{flex-wrap:wrap;row-gap:4px}
+ .c1.is-sub:is(.lang-en,.lang-cn) .biz-map .ch-link .ch-steps{order:3;flex:1 0 100%}
+}
+/* 71차 영중 E4 보강: 표 묶음(.ts-wrap)에 이미 오른쪽 흐림 신호가 있어 위에서 넣은 흐림은 끔(이중 방지) */
+@media (max-width:720px){.c1.is-sub.lang-en .i18n>dl.facts-4+section.sec::after{content:none}}
+/* 71차 국문 */
+/* K1 게시글 본문: 옛 글 앞뒤 빈 줄(br) 숨김 → 작성일 줄과 본문 사이 64px */
+.c1.is-sub:not(.lang-en):not(.lang-cn) .source-content .legacy-block>br{display:none}
+/* K3 회사소개: 제품정보 제목을 옆 연구개발 제목(섹션 제목 30/21)과 같게 */
+@media (min-width:721px){.c1.is-sub:not(.lang-en):not(.lang-cn) .doc .split-copy h3{font-size:var(--fs-section)!important;line-height:1.3}}
+@media (max-width:720px){.c1.is-sub:not(.lang-en):not(.lang-cn) .doc .split-copy h3{font-size:21px!important;line-height:1.3}}
+/* K4 복리후생: 내용 없는 옛 본문 칸이 바닥글 위 64px를 차지하던 것 숨김 */
+.c1.is-sub[data-page="sub05_3"]:not(.lang-en):not(.lang-cn) .source-content:not(:has(img,p,span,table,li,a,h2,h3,h4,figure,iframe)){display:none}
+/* K6 큰 숫자: 고정폭 숫자(1 1 벌어짐) → 비례 숫자 */
+.c1.is-sub:not(.lang-en):not(.lang-cn) .doc :is(.facts b.num,.sec-head .num){font-variant-numeric:proportional-nums}
+/* K7 휴대폰 묶음 탭: 빈 칸 사이 간격까지 더해져 360px에서 8px 넘치던 것 → 간격을 탭 오른쪽 여백으로(보이는 모양 같음) */
+@media (max-width:720px){
+ .c1.is-sub:not(.lang-en):not(.lang-cn) .tabs .tabs-in.has-g{column-gap:0!important}
+ .c1.is-sub:not(.lang-en):not(.lang-cn) .tabs .tabs-in.has-g .tgrp:not(:last-of-type)>.tab-g{margin-right:24px!important}
+}
+/* K9 휴대폰 표: 한 줄 칸이 위에 붙고 아래가 비던 것 → 세로 가운데 */
+@media (max-width:720px){.c1.is-sub:is([data-page="sub02_1_3"],[data-page="sub02_2_3"]):not(.lang-en):not(.lang-cn) .doc .table-scroll :is(th,td):not([rowspan]){vertical-align:middle}}
+/* K10 휴대폰 겹선: 탭 아래선 바로 밑 첫 목록 윗선, 단계 목록 아랫선+다음 구역 선 → 하나만 */
+@media (max-width:720px){
+ .c1.is-sub:not(.lang-en):not(.lang-cn) .tabs+.doc .page-content>ol.steps3:first-child{border-top:0}
+ .c1.is-sub:not(.lang-en):not(.lang-cn) .tabs+.doc .page-content>dl.facts:first-child::before{display:none}
+ .c1.is-sub:not(.lang-en):not(.lang-cn) .doc ol.steps3:has(+.side-block){border-bottom:0}
+}
+/* K13 휴대폰 부품 적용: 선택한 부품 사진 가운데 */
+@media (max-width:720px){.c1.is-sub:not(.lang-en):not(.lang-cn) .pa-panel .pa-photos{justify-content:center}}
+/* K15 ESG 어두운 칸 머리말 색: 다른 어두운 바탕 라벨(#A8D47A)과 같게 */
+.c1.is-sub:not(.lang-en):not(.lang-cn) .esg2-eyebrow{color:#A8D47A}
+/* 71차 국문 K10 보강: 윗선 규칙이 !important라 같은 무게로 */
+@media (max-width:720px){.c1.is-sub:not(.lang-en):not(.lang-cn) .tabs+.doc .page-content>ol.steps3:first-child{border-top:0!important}}
+/* 71차 국문 K9 보강: 묶음 이름 칸(여러 줄 차지)도 가운데 — 첫 줄과 높이가 어긋나지 않게 */
+@media (max-width:720px){.c1.is-sub[data-page="sub02_2_3"]:not(.lang-en):not(.lang-cn) .doc .table-scroll td[rowspan]{vertical-align:middle}}

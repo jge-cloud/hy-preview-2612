@@ -176,3 +176,12 @@ html.reduced .c1.h01 .sc-steps{display:none!important}
 /* 70차 국문 */
 /* 8 사실 숫자 아래 설명 14.5px → 14px(단계값) */
 html[lang="ko"] .c1.h01 .facts dd>span{font-size:var(--fs-small)}
+/* 71차 국문 */
+/* K2 배합 묶음 윗선: 검정에 가까운 선 → 사이트 연한 선 */
+.c1.h01:not(.lang-en):not(.lang-cn) section.types ul.groups{border-top-color:var(--line,#E1E3E1)}
+/* K5 배합 → 기술 기반 사이 192px → 128px (태블릿 144→96, 휴대폰 112→80) */
+@media (min-width:1081px){.c1.h01:not(.lang-en):not(.lang-cn) section.types{padding-bottom:64px!important}.c1.h01:not(.lang-en):not(.lang-cn) section.base{padding-top:64px!important}}
+@media (min-width:721px) and (max-width:1080px){.c1.h01:not(.lang-en):not(.lang-cn) section.types{padding-bottom:48px!important}.c1.h01:not(.lang-en):not(.lang-cn) section.base{padding-top:48px!important}}
+@media (max-width:720px){.c1.h01:not(.lang-en):not(.lang-cn) section.types{padding-bottom:40px!important}.c1.h01:not(.lang-en):not(.lang-cn) section.base{padding-top:40px!important}}
+/* K14 360px 첫 화면 제목: '채웁니다'만 셋째 줄로 떨어지던 것 → 374px 이하에서 32px로 두 줄 유지 */
+@media (max-width:374px){.c1.h01:not(.lang-en):not(.lang-cn) .hero h1{font-size:32px!important}}

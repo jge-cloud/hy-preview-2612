@@ -57,3 +57,9 @@
 /* 66차: 머리 메뉴 펼침 상자·위치 메뉴 상자 모서리 각지게 (가을님 12/2) */
 .c1 .site-header .gnb .sub{border-radius:0!important}
 .c1 .site-header .gnb .sub a,.cr-menu,.cr-menu a{border-radius:0!important}
+/* 71차 국문 */
+/* K11 휴대폰 메뉴: ESG 경영(한 줄짜리)을 다른 큰 메뉴(17px 굵게 검정, 꽉 찬 선)와 같게 */
+body:not(.lang-en):not(.lang-cn) .mmenu .groups a.mm-one{display:block;margin:0;padding:14px 0;font-size:17px;font-weight:800;color:var(--ink,#121513)}
+/* 71차 국문 K11 보강: 높이(64)·글자색도 다른 큰 메뉴와 같게, 지금 보는 쪽이면 초록 */
+body:not(.lang-en):not(.lang-cn) .mmenu .groups a.mm-one{padding:18px 0;color:inherit}
+body:not(.lang-en):not(.lang-cn) .mmenu .groups a.mm-one[aria-current]{color:var(--blue,#0A7A3A)}
