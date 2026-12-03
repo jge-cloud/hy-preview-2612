@@ -147,3 +147,29 @@ html.reduced .c1.h01 .sc-steps{display:none!important}
 @media(min-width:721px){.c1.h01 .sm-parts{aspect-ratio:auto!important}}
 /* 65차-5: 1099px 이하(그림 아래 글)에서 그림과 '성형부문' 글 사이 띄우기 */
 @media(min-width:721px) and (max-width:1099px){.c1.h01 .scene{row-gap:40px}}
+/* 69차 제안 국문: 홈 같은 급 제목 5개 크기·굵기 통일 (PC 30px / 휴대폰 24px, 700), 구역 위아래 여백 통일 */
+.c1.h01 .scene-copy h3,.c1.h01 section.types h2,.c1.h01 section.base h2{font-size:30px!important;font-weight:700!important;line-height:1.3!important;letter-spacing:-.02em}
+@media (max-width:720px){.c1.h01 .scene-copy h3,.c1.h01 section.types h2,.c1.h01 section.base h2{font-size:24px!important}}
+@media (min-width:1081px){
+ .c1.h01 section.scenes{padding-top:96px!important}
+ .c1.h01 .facts-strip{padding:64px 0!important}
+ .c1.h01 section.types{padding:96px 0!important}
+ .c1.h01 section.base{padding:96px 0!important}
+}
+@media (min-width:721px) and (max-width:1080px){
+ .c1.h01 section.scenes{padding-top:72px!important}
+ .c1.h01 .facts-strip{padding:48px 0!important}
+ .c1.h01 section.types,.c1.h01 section.base{padding:72px 0!important}
+}
+@media (max-width:720px){
+ .c1.h01 section.scenes{padding-top:56px!important}
+ .c1.h01 .facts-strip{padding:40px 0!important}
+ .c1.h01 section.types,.c1.h01 section.base{padding:56px 0!important}
+}
+/* 69차: 장면 고정(PC 움직임) 화면은 장면 무대(한 화면 높이) 아래에 빈 칸이 남아 숫자 띠 위가 250px쯤 비던 것 → 그 빈 칸만큼 끌어올려 위아래 64px */
+@media (min-width:1100px) and (min-height:640px){
+ html.js:not(.reduced) .c1.h01 .scenes:has(.sc[data-ready])+.facts-strip{
+  --rdh-mw:calc((100vw - 2*var(--rd-gut) - var(--rdh-gap)) * .68);
+  --rdh-h:min(calc(var(--rdh-mw) / 1.7878), calc(100vh - 220px), 700px);
+  margin-top:calc((var(--rdh-h) + var(--rdh-hd) - 100vh) / 2);position:relative;z-index:1}
+}

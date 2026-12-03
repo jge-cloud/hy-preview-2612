@@ -402,3 +402,85 @@ html[data-sec-photo="esg"] .c1:is(.lang-en,.lang-cn) .ph-photo{--ph-img:url(../a
 }
 /* 68차: ESG 정책 목록 맨 위 선도 다른 줄처럼 연한 1px (가을님 12/3) */
 .c1 .esg2-row:first-child{border-top:1px solid var(--line)!important}
+/* 69차 제안 국문 */
+/* 1 페이지 제목: 1024에서 31.7px로 줄던 것 → PC 44px, 태블릿 36px (휴대폰 28px 그대로) */
+@media (min-width:1081px) and (max-width:1919px){.c1.is-sub .page-hero h1{font-size:var(--fs-title)}}
+@media (min-width:721px) and (max-width:1080px){.c1.is-sub .page-hero h1{font-size:36px}}
+/* 4 제품 적용(721~1080): '선택한 부품' 상자가 목록 폭 전체 → 옆 빈칸 없음, 고른 칸 높이 그대로 */
+@media (min-width:721px) and (max-width:1080px){
+ .c1.is-sub .pa-x .pa-slot .pa-detail .pa-panel{width:auto;max-width:none;grid-template-columns:minmax(160px,220px) minmax(0,1fr);column-gap:24px;align-items:center;padding:16px 20px}
+ .c1.is-sub .pa-x .pa-slot .pa-photos{justify-content:flex-start}
+ .c1.is-sub .pa-x .pa-slot .pa-photos span{width:200px;max-width:none}
+ .c1.is-sub .pa-x .pa-slot .pa-n1 .pa-photos span{width:260px}
+ .c1.is-sub .pa-x .pa-slot .pa-n4 .pa-photos span{width:140px}
+ .c1.is-sub .pa-x .pa-list button .pa-st,.c1.is-sub .pa-x .pa-list button[aria-pressed="true"] .pa-st{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+}
+/* 6 큰 글자가 페이지 제목보다 크던 것: 소재부문 '친환경 압출소재' 40→30(휴대폰 22), 연구소 숫자 51.84→40 (성형조건과 같게) */
+.c1.is-sub .mat-nps b{font-size:var(--fs-section)!important}
+@media (max-width:720px){.c1.is-sub .mat-nps b{font-size:22px!important}}
+.c1.is-sub:not(.lang-en):not(.lang-cn) [data-content-key="sub03_1"] .facts .num{font-size:40px}
+@media (max-width:720px){.c1.is-sub:not(.lang-en):not(.lang-cn) [data-content-key="sub03_1"] .facts .num{font-size:28px}}
+/* 7 빈 공간 */
+/* 7번(표피재 카드 높이) 은 가을님 결정으로 원래대로 */
+.c1.is-sub:not(.lang-en):not(.lang-cn) [data-content-key="sub02_1_2"] .cycle-wrap .cycle-core{margin-top:12px}
+.c1.is-sub:not(.lang-en):not(.lang-cn) [data-content-key="sub02_2_2"] .equip{align-items:start}
+.c1.is-sub:not(.lang-en):not(.lang-cn) [data-content-key="sub02_2_2"] .equip-fig{justify-content:flex-start}
+.c1.is-sub:not(.lang-en):not(.lang-cn) .sitemap-grid{align-items:start}
+@media (min-width:1081px){
+ .c1.is-sub:not(.lang-en):not(.lang-cn) .esg2-side ul{margin-top:0;padding-top:48px}
+ .c1.is-sub:not(.lang-en):not(.lang-cn) .esg2-side img{margin-top:auto}
+}
+.c1.is-sub:not(.lang-en):not(.lang-cn) .place-card .map-open{margin-top:0}
+/* 8 오시는 길 입구 사진: 880px로 늘어나 흐리던 것 → 520px(원본보다 작게), 약도가 먼저 보이게 / 성형설비 그림 원래 폭(792px)까지만 */
+.c1.is-sub:not(.lang-en):not(.lang-cn) [data-content-key="sub01_1_6"] .pf-grid.pf-1{max-width:520px}
+.c1.is-sub:not(.lang-en):not(.lang-cn) [data-content-key="sub02_2_2"] .equip-fig img{max-width:792px;margin-inline:auto}
+/* 9 인재상 카드 = 복리후생 카드: 본문 색 #2F3A33, 아이콘→제목 28px, 제목→본문 10px, 제목 자간 같게 */
+.c1.is-sub .talent .card{grid-template-rows:none;grid-row:auto;align-content:start}
+.c1.is-sub .talent .cards{grid-template-rows:none}
+.c1.is-sub .talent .card .card-no{margin-bottom:28px}
+.c1.is-sub .talent .card h3{letter-spacing:-.03em}
+.c1.is-sub .talent .card p{margin-top:10px;color:#2F3A33}
+@media (max-width:720px){.c1.is-sub .talent .card .card-no{margin-bottom:0}.c1.is-sub .talent .card p{margin-top:6px}}
+/* 10 개인정보처리방침·이메일 무단 수집 거부: 소제목 20px 굵게, 문단 간격 일정하게 */
+.c1.is-sub :is([data-content-key="law1"],[data-content-key="law2"]) .source-content{gap:0}
+.c1.is-sub :is([data-content-key="law1"],[data-content-key="law2"]) .source-content>p{margin:0 0 12px}
+.c1.is-sub :is([data-content-key="law1"],[data-content-key="law2"]) .source-content>p:has(strong){margin:40px 0 14px}
+.c1.is-sub :is([data-content-key="law1"],[data-content-key="law2"]) .source-content>p:first-child{margin-top:0}
+.c1.is-sub :is([data-content-key="law1"],[data-content-key="law2"]) .source-content strong{font-size:20px;font-weight:700;line-height:1.5;color:var(--ink)}
+@media (max-width:720px){.c1.is-sub :is([data-content-key="law1"],[data-content-key="law2"]) .source-content strong{font-size:var(--fs-lead)}.c1.is-sub :is([data-content-key="law1"],[data-content-key="law2"]) .source-content>p:has(strong){margin-top:32px}}
+/* 작은 것들 */
+/* 사업현황: '성형부문' 앞에도 '소재부문' 앞과 같은 선+간격 */
+.c1.is-sub:not(.lang-en):not(.lang-cn) [data-content-key="sub01_2"] #flow-mold{margin-top:48px;border-top:1px solid var(--line)}
+/* 회사연혁: 연표를 본문 폭 전체로 */
+.c1.is-sub:not(.lang-en):not(.lang-cn) [data-content-key="sub01_1_4"] .history{max-width:none}
+/* 제품 특성 위 카드 3개의 영어 머리말 = SPEC·RECYCLING 과 같은 초록 15px 굵게 */
+.c1.is-sub:not(.lang-en):not(.lang-cn) .doc [data-content-key="sub02_1_2"] .card p.card-en{font-size:15px!important;font-weight:700;color:var(--blue);letter-spacing:.16em}
+/* 후가공 단계 번호 = 환경방침 카드 번호(초록 13px 굵게) */
+.c1.is-sub:not(.lang-en):not(.lang-cn) [data-content-key="sub02_2_4"] .steps3 .flow-no{font-size:13px;font-weight:700;color:var(--blue);letter-spacing:normal}
+/* 게시판 머리줄 '번호'도 다른 머리 글자와 같은 색 */
+.c1.is-sub .doc .board-table th:nth-child(1){color:var(--ink)}
+/* 390 외톨이 낱말 줄이기 */
+.c1.is-sub .doc :is(.rnd-list li,.cmp .dash li,.cmp p){text-wrap:pretty}
+@media (max-width:720px){.c1.is-sub:not(.lang-en):not(.lang-cn) .doc [data-content-key="sub02_1_2"] .card p.card-en{font-size:14px!important}}
+/* 69차 제안 영중 */
+/* 2 회사소개(영중): 국문 sub01_1 짜임 — 첫 문단을 리드 문장 크기로 */
+.c1.is-sub:is(.lang-en,.lang-cn) .doc .ci69 .ci-lead{font-size:var(--fs-card);line-height:1.6;font-weight:400;letter-spacing:-.01em;max-width:760px;margin:0;color:var(--ink)}
+.c1.is-sub:is(.lang-en,.lang-cn) .doc .ci69 .ci-lead em{font-weight:700}
+@media(max-width:720px){.c1.is-sub:is(.lang-en,.lang-cn) .doc .ci69 .ci-lead{font-size:var(--fs-lead)}}
+/* 3 중문 문의: 오시는 길 주소 카드 짜임(약도 없이 카드만) */
+.c1.is-sub.lang-cn .doc .cu69 .cu-place{grid-template-columns:minmax(0,640px);margin-top:40px}
+.c1.is-sub.lang-cn .doc .cu69 .place-card{min-height:0;justify-content:flex-start}
+@media(max-width:720px){.c1.is-sub.lang-cn .doc .cu69 .cu-place{margin-top:28px}}
+/* 11 전체 물성표(영중): 용도 칸 넓게, 값·규격 칸 줄바꿈 금지(以/上 갈라짐 방지) */
+@media(max-width:1080px){
+ .c1.is-sub:is(.lang-en,.lang-cn) .doc .table-scroll:has(.t-name) td.box03:not(:first-child){white-space:nowrap}
+ .c1.is-sub:is(.lang-en,.lang-cn) .doc .table-scroll:has(.t-name) td.box04{min-width:280px}
+}
+.c1.is-sub.lang-cn .doc .table-scroll:has(.t-name) td.box03:not(:first-child){white-space:nowrap}
+/* 13 영중 섹션 간격: 국문처럼 블록 흐름(섹션 사이 48/64/72는 국문 규칙 그대로 적용) */
+.c1.is-sub .doc article.page-content.i18n.sp69{display:block}
+.c1.is-sub .doc article.page-content.i18n.sp69>nav.page-tabs+*{margin-top:48px!important}
+.c1.is-sub .doc article.page-content.i18n.sp69>nav.page-tabs[hidden]+*{margin-top:0!important}
+.c1.is-sub:is(.lang-en,.lang-cn) .doc .sp69 #flow-mold{margin-top:48px;border-top:1px solid var(--line)}
+.c1.is-sub:is(.lang-en,.lang-cn) .doc .sp69 .era .history{max-width:none}
+.c1.is-sub:is(.lang-en,.lang-cn) .doc .i18n.sp69 p.kicker{color:var(--blue)}
