@@ -185,3 +185,8 @@ html[lang="ko"] .c1.h01 .facts dd>span{font-size:var(--fs-small)}
 @media (max-width:720px){.c1.h01:not(.lang-en):not(.lang-cn) section.types{padding-bottom:40px!important}.c1.h01:not(.lang-en):not(.lang-cn) section.base{padding-top:40px!important}}
 /* K14 360px 첫 화면 제목: '채웁니다'만 셋째 줄로 떨어지던 것 → 374px 이하에서 32px로 두 줄 유지 */
 @media (max-width:374px){.c1.h01:not(.lang-en):not(.lang-cn) .hero h1{font-size:32px!important}}
+
+/* 73차 */
+/* 73차 시트 장면: 고객사 시트 생산 라인 그림 — 그림 전체가 보이게 (자르지 않음) */
+.c1.h01 .sm-collage.sm-one:has(img[src*="sheet-line"]){background:#142A51}
+.c1.h01 .sm-collage.sm-one img[src*="sheet-line"]{object-fit:contain;transform:none!important}
