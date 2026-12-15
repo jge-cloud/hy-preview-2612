@@ -661,3 +661,23 @@ html[data-sec-photo="esg"] .c1:is(.lang-en,.lang-cn) .ph-photo{--ph-img:url(../a
 .c1 .pdf-btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .c1 .pdf-btn[hidden]{display:none!important}
 .c1 [data-content-key="sub02_5"] .pdf-btn{margin-top:32px}
+/* 74차 */
+/* 74차 제품 종류: 개발 중 제품(LWRT·PP 허니컴) 접힌 줄에 작은 '개발 중' 표시 */
+.c1 .acc-tag{display:inline-block;margin-left:4px;padding:2px 8px;border:1px solid rgba(10,122,58,.35);border-radius:999px;background:rgba(10,122,58,.06);color:var(--blue);font-size:12px;font-weight:700;line-height:1.4;letter-spacing:0;white-space:nowrap;vertical-align:2px}
+@media (max-width:720px){.c1 .acc-tag{display:block;width:fit-content;margin:6px 0 0;padding:1px 7px;vertical-align:0}}
+/* 74차 수출현황: 휴대폰에서만 지도 아래 나라 목록 (지도 글씨가 작아서) */
+.c1 .regions.export-list{display:none}
+@media (max-width:720px){
+ .c1 .regions.export-list{display:grid;grid-template-columns:1fr;gap:10px;margin-top:16px}
+ .c1 .export-list .region{padding:16px 18px;grid-template-columns:auto minmax(0,1fr);column-gap:10px;row-gap:12px;align-items:baseline}
+ .c1 .export-list .region>.chips2{grid-column:1 / -1}
+ .c1 .export-list .region h3 .num:first-child{margin-left:0}
+ .c1 .export-list .region .kicker{margin-bottom:0}
+ .c1.is-sub .doc .export-list .region h3{font-size:18px;margin:0}
+ .c1 .export-list .chips2{gap:6px}
+ .c1 .export-list .chips2 li{padding:5px 11px;font-size:14px}
+}
+/* 74차 조직도 휴대폰: 대표이사 세로선과 첫 상자 위 세로선 x 맞춤 (상자 테두리 1px 보정) */
+@media (max-width:720px){
+ .c1 .org-divs>li:first-child::before{left:calc(50% - 1px)}
+}
