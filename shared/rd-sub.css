@@ -681,3 +681,8 @@ html[data-sec-photo="esg"] .c1:is(.lang-en,.lang-cn) .ph-photo{--ph-img:url(../a
 @media (max-width:720px){
  .c1 .org-divs>li:first-child::before{left:calc(50% - 1px)}
 }
+
+/* 75차 */
+/* ESG: 한글 제목 없는 칸은 영어 구분을 제목 크기로 */
+.c1.is-sub .doc .esg2-hd:not(:has(h3)) .esg2-k{font-size:22px;font-weight:700;line-height:1.35;letter-spacing:.02em;color:var(--ink);margin:2px 0 0}
+@media (max-width:720px){.c1.is-sub .doc .esg2-hd:not(:has(h3)) .esg2-k{font-size:19px}}
